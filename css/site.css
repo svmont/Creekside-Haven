@@ -683,6 +683,14 @@ p + p { margin-top: .9rem; }
 .contact-page .field { margin-bottom: 1.15rem; }
 .contact-page .field-row { gap: 1.1rem; }
 .field-opt { font-weight: 400; color: var(--muted); }
+/* Only ever rendered on ?debug=1. Monospace because the thing it prints is a
+   raw server reply that somebody is going to read character by character. */
+.form-debug {
+  margin-top: .75rem; padding: .6rem .75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .8rem; line-height: 1.45; word-break: break-word;
+  background: rgba(0, 0, 0, .06); border-radius: var(--radius-sm);
+}
 /* Sits between the consent box and the button: the last thing read before
    submitting should say what happens next. */
 .form-reassure {

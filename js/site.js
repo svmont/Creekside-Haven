@@ -186,6 +186,17 @@
             /* Left in deliberately: when this breaks again, the body is the
                only thing that says why, and it is gone once the tab closes. */
             if (window.console) { console.error("Tour form refused:", res.status, raw); }
+            /* ...and the console is no use to somebody on a phone, or on a Mac
+               where F12 is a system key. With ?debug=1 the same reason is
+               printed under the error box, where anybody can read it off and
+               send it on. Ordinary visitors never pass that parameter and so
+               never see it. */
+            if (/[?&]debug=1\b/.test(window.location.search) && fail) {
+              var dbg = fail.querySelector(".form-debug") || document.createElement("p");
+              dbg.className = "form-debug";
+              dbg.textContent = "Endpoint said (" + res.status + "): " + String(raw).slice(0, 400);
+              fail.appendChild(dbg);
+            }
             throw new Error("rejected");
           }
           /* Only now, past the body check, is the request actually delivered.

@@ -878,6 +878,13 @@ in `js/site.js` reads the body as well as the status and treats `success: false`
 or an `error` key as a failure, so nobody is thanked for a message that did not leave. If you
 move to another service, check what it returns on refusal before trusting the green box.
 
+**`?debug=1` prints the refusal reason on the page.** Append it to the contact URL
+(`contact.html?debug=1`) and a refused submission adds the endpoint's raw reply under the red
+box, in `.form-debug`. The console gets the same line either way, but the console is no use to
+somebody on a phone, or on a Mac where F12 is a system key and opening devtools means knowing
+that the shortcut is Cmd+Option+J. No ordinary visitor passes the parameter, so no ordinary
+visitor sees it.
+
 **An unreadable body is a refusal, not a send** (fixed 2026-12-05, after a month of zero
 leads). The handler used to call `res.json()`, fall back to `null` when parsing failed, find
 nothing that looked refused, and thank the visitor. The endpoint serves JSON under a
