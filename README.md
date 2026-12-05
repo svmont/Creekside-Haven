@@ -858,6 +858,18 @@ in `js/site.js` reads the body as well as the status and treats `success: false`
 or an `error` key as a failure, so nobody is thanked for a message that did not leave. If you
 move to another service, check what it returns on refusal before trusting the green box.
 
+**An unreadable body is a refusal, not a send** (fixed 2026-12-05, after a month of zero
+leads). The handler used to call `res.json()`, fall back to `null` when parsing failed, find
+nothing that looked refused, and thank the visitor. The endpoint serves JSON under a
+`text/html` content-type, so an HTML error page arriving with a 200 was never hypothetical.
+Proved against the old code: an HTML body and an empty body both produced a thank-you page.
+Both now produce the red box, and the raw body is logged to the console, which is the only
+place that says why once the tab is closed.
+
+Four cases are worth re-running against any change to this handler, or any change of service:
+`{"success":"false"}`, an HTML error page with a 200, an empty body with a 200, and a genuine
+success. Only the last may reach the thank-you page.
+
 **Activation.** FormSubmit emails the destination address a confirmation link the first time the
 form is used. Until that link is clicked, submissions are refused and the page correctly shows
 the red notice. **`creeksidehavenapts@gmail.com` was activated on 2026-10-23** and a test

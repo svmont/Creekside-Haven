@@ -170,10 +170,24 @@
            {"success": false} when an endpoint is not activated yet or the
            submission was rejected, so the body gets a look before anyone is
            told their request went through. */
-        return res.json().catch(function () { return null; }).then(function (data) {
-          var refused = data && (data.success === false || data.success === "false" ||
-                                 data.ok === false || data.error);
-          if (!res.ok || refused) throw new Error("rejected");
+        return res.text().then(function (raw) {
+          var data = null;
+          try { data = JSON.parse(raw); } catch (e) { data = null; }
+          /* An unreadable body counts as a refusal, not a send. This endpoint
+             answers with JSON under a text/html content-type, so an HTML error
+             page arriving with a 200 is not a hypothetical: the old code read
+             res.json(), fell back to null when parsing failed, found nothing
+             that looked refused, and thanked the visitor for a message that
+             never left. A lead lost in silence is worse than a lead that sees
+             a red box and phones instead. */
+          var refused = !data || data.success === false || data.success === "false" ||
+                        data.ok === false || !!data.error;
+          if (!res.ok || refused) {
+            /* Left in deliberately: when this breaks again, the body is the
+               only thing that says why, and it is gone once the tab closes. */
+            if (window.console) { console.error("Tour form refused:", res.status, raw); }
+            throw new Error("rejected");
+          }
           /* Only now, past the body check, is the request actually delivered.
              The confirmation lives on its own page so that every ad platform
              has a URL to count -- none of them can see an inline message. The
