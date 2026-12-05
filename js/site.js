@@ -233,6 +233,14 @@
       }, isNaN(wDelay) ? 1400 : wDelay);
     }
 
+    /* The close button is a plain button now, so closing is this handler's
+       job. It used to submit a method="dialog" form, which GA4 counted as a
+       form_submit on every dismissal. */
+    var wClose = welcome.querySelector(".welcome-close");
+    if (wClose) {
+      wClose.addEventListener("click", function () { welcome.close(); });
+    }
+
     /* The card is a child of the dialog and the dialog carries no padding of
        its own, so the only click that can land on the dialog itself is one on
        the backdrop. */

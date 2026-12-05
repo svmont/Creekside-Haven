@@ -593,6 +593,26 @@ Two other pieces carry the same offer:
 - **`<dialog class="welcome">`** on `index.html` only: a cream card over a dimmed page, 1.4
   seconds after arrival, once per browser session.
 
+### The close button is a plain button, and must stay one
+
+It was a `<button type="submit">` inside `<form method="dialog">`, which is the tidy way to
+close a `<dialog>` without JavaScript. It cost far more than it bought.
+
+The browser fires a **submit event** on a `method="dialog"` form, and GA4 enhanced measurement
+counts every submit event on the page as **`form_submit`**. So from 2026-11-20, when the pop-up
+went live, every visitor who dismissed it was recorded as having submitted a form. By 2026-12-05
+`form_submit` stood at **91 events from 73 users** while the inbox had received nothing, and the
+event's own chart sat flat at zero until the day the pop-up shipped.
+
+What it bought was nothing at all: the dialog only ever opens from `showModal()`, so a visitor
+without JavaScript never sees it and never needs to close it.
+
+**Do not restore the form wrapper.** Closing is handled by a click listener in `js/site.js`.
+`.welcome-close-wrap` is `display: contents` so the markup change does not touch the layout.
+
+More generally: **any `<form>` added to these pages is counted by GA4**, whatever it is for.
+Before adding one for a non-form purpose, check what it does to `form_submit`.
+
 ### The pop-up
 
 It is a native `<dialog>` opened with `showModal()` rather than a hand-built overlay, because

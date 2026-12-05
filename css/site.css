@@ -932,6 +932,7 @@ p + p { margin-top: .9rem; }
   padding: clamp(2.1rem, 6vw, 2.9rem) clamp(1.5rem, 5vw, 2.5rem) clamp(1.7rem, 4vw, 2.2rem);
 }
 .welcome-card:focus { outline: none; }
+.welcome-close-wrap { display: contents; }
 .welcome-close {
   position: absolute; top: .8rem; right: .8rem;
   width: 40px; height: 40px; padding: 0; border-radius: 50%;

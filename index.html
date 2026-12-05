@@ -391,11 +391,17 @@
          a focus ring on the first thing they see. Tab still reaches Close, then
          the tour button. -->
     <div class="welcome-card" tabindex="-1" autofocus>
-      <form method="dialog">
-        <button type="submit" class="welcome-close" aria-label="Close this offer">
+      <!-- A plain button, not a method="dialog" form. The form version closed the
+           dialog without JavaScript, which bought nothing -- the dialog only ever
+           opens from showModal(), so a visitor without JavaScript never sees it --
+           and it cost a great deal: the browser fires a submit event on it, and
+           GA4 enhanced measurement counts every such event as form_submit. Every
+           dismissal of this pop-up was being recorded as a form submission. -->
+      <div class="welcome-close-wrap">
+        <button type="button" class="welcome-close" aria-label="Close this offer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
-      </form>
+      </div>
       <span class="welcome-kicker">Welcome home</span>
       <h2 class="welcome-title" id="welcome-title">Up to 4 Weeks Free</h2>
       <p class="welcome-copy">Find your new home at Creekside Haven.</p>
