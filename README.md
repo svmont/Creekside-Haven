@@ -878,6 +878,16 @@ in `js/site.js` reads the body as well as the status and treats `success: false`
 or an `error` key as a failure, so nobody is thanked for a message that did not leave. If you
 move to another service, check what it returns on refusal before trusting the green box.
 
+**Delivery lags. Do not judge it by an immediate check.** On 2026-12-05 a test submission was
+declared lost because the inbox was empty right after sending; it arrived later the same day,
+along with a second test. The form, the endpoint and the inbox were all working the whole time.
+Before concluding the form is broken, send one and wait, and search `in:anywhere` rather than
+trusting the inbox view &mdash; and remember the `_cc` copy arrives separately from the primary.
+
+The useful signal is not the inbox. It is `tour_request` in GA4: it only fires once the handler
+has read the endpoint's reply and accepted it, so a `tour_request` with no email is a delivery
+problem, and no `tour_request` means nobody completed the form at all.
+
 **`?debug=1` prints the refusal reason on the page.** Append it to the contact URL
 (`contact.html?debug=1`) and a refused submission adds the endpoint's raw reply under the red
 box, in `.form-debug`. The console gets the same line either way, but the console is no use to
