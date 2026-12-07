@@ -59,8 +59,12 @@ and a ticked box that turns out to be false is the first thing a prospect notice
 
 ## Utilities
 
-Trash and pest control are included. Residents arrange electricity and internet. Water and sewer
-are billed monthly.
+**Fiber internet, water, trash and pest control are included in the rent. Electricity is the
+resident's only utility, arranged by the resident.**
+
+This is the property's strongest single selling point and the one an ILS form is most likely to
+get backwards, because most listings include trash and nothing else. Tick internet and water as
+included; leave electricity to the resident.
 
 ## Description (paste as-is)
 
@@ -76,6 +80,62 @@ are billed monthly.
 **Never describe who the apartments suit.** No "families", "professionals", "students", "seniors",
 "couples", "ideal for". Familial status and several of the others are protected classes under the
 Fair Housing Act, and listing copy is where this gets noticed. Describe the apartments.
+
+## Facebook Marketplace (paste as-is)
+
+Marketplace shows the first line or two before "See more", so the included utilities lead. The
+concession is qualified in the same breath it is made &mdash; the amount varies by apartment and
+lease term, and an unqualified "4 weeks free" is a promise the property cannot keep for every
+home.
+
+**Title:** 1 & 2 Bedroom Apartments in Montgomery &mdash; Internet, Water & Trash Included
+
+**Price field:** 1100 (Marketplace wants a single number; it is the one-bedroom starting rent)
+
+> Fiber internet, water, trash and pest control are included in the rent &mdash; electricity is
+> your only utility bill.
+>
+> Creekside Haven Apartments, 254&ndash;282 Plez Morgan Dr, Montgomery, TX 77356. Zoned to
+> Montgomery ISD.
+>
+> 1 bedroom, 1 bath &mdash; 715 sq ft, from $1,100/mo. Separate dining room off the kitchen, a
+> 16-foot-deep bedroom with two closets, and its own laundry room.
+>
+> 2 bedroom, 2 bath &mdash; 975 sq ft, from $1,250/mo. Split layout with the primary suite on its
+> own side, private bath, kitchen pantry, kitchen and dining open to the living room.
+>
+> Every home has a dedicated laundry room with a full-size washer and dryer &mdash; not a stacked
+> unit in a hallway closet. Covered parking is available. The community is 48 homes across eight
+> two-story buildings with perimeter fencing.
+>
+> Now leasing, with homes available now and future move-in dates. Lease terms 12 to 18 months.
+>
+> Ask about our current leasing specials, including up to 4 weeks free rent. The special varies
+> by apartment and lease term.
+>
+> Ask about flexible security deposit options &mdash; qualified renters may be able to skip the
+> traditional $750 upfront deposit, subject to eligibility, fees and program terms.
+>
+> Schedule a tour: https://creeksidehavenapts.com/contact.html
+>
+> Equal Housing Opportunity.
+
+### What changed from the listing that is live now
+
+The live boost still carries the old one-bedroom price and an unqualified four-weeks-free claim.
+Both have to go:
+
+| Live now | Replace with | Why |
+| --- | --- | --- |
+| $1,150 one-bedroom | $1,100 | The price was changed on the website; a listing above it loses the lead at the tour |
+| "4 Weeks FREE Rent" | "up to 4 weeks free rent &mdash; varies by apartment and lease term" | The concession is not available on every home or every term |
+| (no deposit messaging) | the flexible-deposit paragraph | It is not part of the temporary rent special and stays after the special ends |
+
+### Messenger replies
+
+Marketplace conversations arrive in Messenger, not email, so they are invisible to the website's
+tracking. A reply that does not end in a scheduled tour is a lost lead with no record of it.
+Answer with the tour link, then hand the thread to Patti.
 
 ## Photos
 
@@ -95,8 +155,14 @@ versions that exclude it are in the scratchpad set prepared for Google Ads.
 
 ## Not confirmed — leave blank
 
-Year built. Pet policy specifics (weight, breed, fees). Covered parking monthly charge. Lease
-term options. Current availability. Income requirements (the website says three times the rent
-and five times for a guarantor, but nobody has confirmed those are this property's criteria).
+Year built. Pet policy specifics (weight, breed, fees). Covered parking monthly charge.
+Current availability.
+
+**Income:** three times the rent is confirmed and is on the website. **The property has no
+stated guarantor policy**, so a listing form that asks about guarantors or co-signers is left
+blank &mdash; do not reintroduce the old five-times figure, which was removed from the site on
+18 November.
+
+**Lease terms:** 12 to 18 months.
 Office hours — **there is no leasing office and no onsite staff**, so leave hours blank rather
 than inventing them.
