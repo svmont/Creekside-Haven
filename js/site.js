@@ -216,6 +216,99 @@
     });
   });
 
+  /* --------------------------- Hero slideshow -------------------------- */
+  /* Three photographs in a fixed box, crossfading. The rules it has to keep:
+     the layout never moves, autoplay stops for anyone hovering, tabbing
+     through it, or asking for reduced motion, and a visitor who presses pause
+     stays paused -- leaving a hover is not consent to start moving again. */
+  document.querySelectorAll("[data-slideshow]").forEach(function (root) {
+    var slides = root.querySelectorAll(".slide");
+    if (slides.length < 2) { return; }
+
+    var live = root.querySelector("[data-slides]");
+    var dots = root.parentNode.querySelectorAll(".slide-dot");
+    var toggle = root.parentNode.querySelector("[data-toggle]");
+    var caption = root.parentNode.querySelector("[data-caption]");
+    var delay = parseInt(root.getAttribute("data-interval"), 10) || 7000;
+    var reduced = window.matchMedia &&
+                  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    var index = 0;
+    var timer = null;
+    var userPaused = reduced;   /* reduced motion starts paused, and stays paused */
+    var held = false;           /* hover or focus: a temporary hold, not a choice */
+
+    function show(next) {
+      index = (next + slides.length) % slides.length;
+      slides.forEach(function (s, i) { s.classList.toggle("is-active", i === index); });
+      dots.forEach(function (d, i) {
+        d.classList.toggle("is-active", i === index);
+        if (i === index) { d.setAttribute("aria-current", "true"); }
+        else { d.removeAttribute("aria-current"); }
+      });
+      /* The disclosure belongs to the staged photographs only. It is hidden
+         with visibility, not display, so the figure keeps its height. */
+      if (caption) {
+        caption.classList.toggle("is-hidden",
+          slides[index].getAttribute("data-staged") !== "true");
+      }
+    }
+
+    function tick() { show(index + 1); }
+
+    function run() {
+      stop();
+      if (userPaused || held) { return; }
+      timer = window.setInterval(tick, delay);
+      if (live) { live.setAttribute("aria-live", "off"); }
+    }
+    function stop() {
+      if (timer) { window.clearInterval(timer); timer = null; }
+      /* Announce changes only when nothing is moving on its own, which is the
+         only time an announcement is useful rather than a stream of noise. */
+      if (live) { live.setAttribute("aria-live", "polite"); }
+    }
+
+    function hold(on) { held = on; if (on) { stop(); } else { run(); } }
+
+    root.addEventListener("mouseenter", function () { hold(true); });
+    root.addEventListener("mouseleave", function () { hold(false); });
+    /* focusin/focusout rather than focus: these bubble, so tabbing to an arrow
+       or a dot inside the slideshow counts. */
+    var bar = root.parentNode;
+    bar.addEventListener("focusin", function () { hold(true); });
+    bar.addEventListener("focusout", function (e) {
+      if (!bar.contains(e.relatedTarget)) { hold(false); }
+    });
+
+    var prev = root.querySelector("[data-prev]");
+    var next = root.querySelector("[data-next]");
+    if (prev) { prev.addEventListener("click", function () { show(index - 1); run(); }); }
+    if (next) { next.addEventListener("click", function () { show(index + 1); run(); }); }
+    dots.forEach(function (d, i) {
+      d.addEventListener("click", function () { show(i); run(); });
+    });
+
+    function paint() {
+      root.parentNode.classList.toggle("slideshow-paused", userPaused);
+      if (toggle) {
+        toggle.setAttribute("aria-label",
+          userPaused ? "Play photograph rotation" : "Pause photograph rotation");
+      }
+    }
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        userPaused = !userPaused;
+        paint();
+        run();
+      });
+    }
+
+    show(0);
+    paint();
+    run();
+  });
+
   /* ----------------------- Welcome offer pop-up ------------------------ */
   /* A native <dialog> rather than a hand-rolled overlay, because showModal()
      already gives the three things a pop-up gets wrong: the rest of the page

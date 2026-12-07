@@ -138,9 +138,41 @@
           </div>
         </div>
         <figure class="hero-art">
-          <img class="hero-photo" src="assets/interior-furnished.jpg" width="1500" height="1000"
-               loading="eager" decoding="async" alt="A living room looking through to the dining area and kitchen: wood-look flooring, a pale sofa and rug, a ceiling fan, daylight from a window, and a breakfast bar with stools under pendant light" />
-          <figcaption>Virtually staged. Furniture and d&eacute;cor shown are not included.</figcaption>
+          <div class="slideshow" data-slideshow data-interval="7000"
+               aria-roledescription="carousel" aria-label="Photographs of Creekside Haven">
+            <div class="slides" data-slides aria-live="off">
+            <div class="slide slide--living is-active" role="group" aria-roledescription="slide"
+                 aria-label="1 of 3" data-staged="true">
+              <img src="assets/interior-furnished.jpg" width="1500" height="1000" alt="A living room looking through to the dining area and kitchen: wood-look flooring, a pale sofa and rug, a ceiling fan, daylight from a window, and a breakfast bar with stools under pendant light"
+                   loading="eager" fetchpriority="high" decoding="async" />
+            </div>
+            <div class="slide slide--bed" role="group" aria-roledescription="slide"
+                 aria-label="2 of 3" data-staged="true">
+              <img src="assets/interior-2br-bed2.jpg" width="1500" height="1000" alt="A bedroom with a made bed against a panelled headboard wall, framed prints above it, a nightstand and lamp either side, and a curtained window looking onto grass"
+                   loading="lazy" decoding="async" />
+            </div>
+            <div class="slide slide--exterior" role="group" aria-roledescription="slide"
+                 aria-label="3 of 3" data-staged="false">
+              <img src="assets/community-exterior.jpg" width="1600" height="1065" alt="Two-storey sage-green apartment buildings with dark gable roofs, exterior stairs and covered parking, under a blue sky"
+                   loading="lazy" decoding="async" />
+            </div>
+            </div>
+            <button type="button" class="slide-arrow slide-arrow--prev" data-prev aria-label="Previous photograph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg></button>
+            <button type="button" class="slide-arrow slide-arrow--next" data-next aria-label="Next photograph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div>
+          <div class="slide-bar">
+            <div class="slide-dots" data-dots role="group" aria-label="Choose a photograph">
+              <button type="button" class="slide-dot is-active" aria-label="Photograph 1 of 3" aria-current="true"></button>
+              <button type="button" class="slide-dot" aria-label="Photograph 2 of 3"></button>
+              <button type="button" class="slide-dot" aria-label="Photograph 3 of 3"></button>
+            </div>
+            <button type="button" class="slide-toggle" data-toggle aria-label="Pause photograph rotation">
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1"/><rect x="13.4" y="5" width="3.6" height="14" rx="1"/></svg>
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            </button>
+          </div>
+          <figcaption class="hero-caption" data-caption>Virtually staged. Furniture and
+            d&eacute;cor shown are not included.</figcaption>
         </figure>
       </div>
     </section>

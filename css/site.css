@@ -298,29 +298,93 @@ p + p { margin-top: .9rem; }
 /* The rounding and the shadow belong to the image, not the figure: the figure
    also holds the staging disclosure, and clipping the figure cut it off. */
 .hero-art { margin: 0; }
-/* Cropped by the frame, not by editing the file: object-fit cover means the
-   room is never stretched and the asset stays byte-identical for the JSON-LD
-   image list and every other page that uses it.
-   Read off the photograph: the ceiling is blank above ~18%, the fan occupies
-   0-12%, the dining chairs bottom out at ~55%, the sofa base at ~68%, and
-   everything below ~85% is empty floor and tile. 16:9 removes 156px of the
-   1000, and 32% of that off the top (50px of ceiling, 107px of foreground)
-   takes the dead space from both ends without reaching either the sofa or the
-   dining table. */
-.hero-art img {
-  width: 100%; height: auto; display: block;
-  aspect-ratio: 16 / 9; object-fit: cover; object-position: center 32%;
-  /* 6px, not the 30px the rest of the site uses: a near-square corner reads
-     as a photograph rather than a card, which is the point of the crop. */
-  border-radius: 6px; box-shadow: none;
-  border: 1px solid rgba(255, 255, 255, .1);
+/* ----------------------------- Hero slideshow -------------------------- */
+/* The box is fixed by aspect-ratio and the slides are absolutely positioned
+   inside it, so nothing moves when the picture changes. */
+.hero-art { display: grid; grid-template-columns: auto 1fr; gap: .7rem 1rem; margin: 0; }
+.slideshow { grid-column: 1 / -1; position: relative; }
+.slides { position: relative; aspect-ratio: 16 / 9; }
+.slide {
+  position: absolute; inset: 0; opacity: 0;
+  transition: opacity .9s ease; pointer-events: none;
 }
-/* A phone shows the photograph at the full column width, where 16:9 is a
-   letterbox. 16:10 keeps it tall enough to read while still trimming the
-   worst of the foreground, and it needs its own position because the amount
-   being removed is different. */
+.slide.is-active { opacity: 1; pointer-events: auto; }
+/* Cropped by the frame, not by editing the files: object-fit cover means no
+   photograph is ever stretched, and each one keeps the asset it shares with
+   the JSON-LD image list and the other pages. Each position was read off its
+   own photograph, which is why they differ. */
+.slide img {
+  width: 100%; height: 100%; display: block; object-fit: cover;
+  border-radius: 6px; border: 1px solid rgba(255, 255, 255, .1);
+}
+.slide--living img   { object-position: center 32%; }
+.slide--bed img      { object-position: center 42%; }
+.slide--exterior img { object-position: center 50%; }
+
+.slide-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 40px; height: 40px; display: grid; place-items: center;
+  border: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(1, 44, 34, .55); color: #fff;
+  opacity: .75; transition: opacity .18s ease, background .18s ease;
+}
+.slide-arrow:hover, .slide-arrow:focus-visible { opacity: 1; background: rgba(1, 44, 34, .85); }
+.slide-arrow svg { width: 20px; height: 20px; }
+.slide-arrow--prev { left: 10px; }
+.slide-arrow--next { right: 10px; }
+
+.slide-bar { grid-column: 1; display: flex; align-items: center; gap: .9rem; }
+.slide-dots { display: flex; align-items: center; gap: 1rem; }
+.slide-dot {
+  position: relative;
+  width: 9px; height: 9px; padding: 0; border-radius: 50%; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .55); background: transparent;
+  transition: background .18s ease, border-color .18s ease;
+}
+/* The mark stays small; the tap target does not. 24px wide, and the 1rem gap
+   keeps neighbouring targets from touching. */
+.slide-dot::after { content: ""; position: absolute; inset: -7.5px; }
+.slide-dot.is-active { background: var(--lime); border-color: var(--lime); }
+.slide-toggle {
+  width: 30px; height: 30px; display: grid; place-items: center; padding: 0;
+  border: 1px solid rgba(255, 255, 255, .35); border-radius: 50%;
+  background: transparent; color: #fff; cursor: pointer; opacity: .8;
+}
+.slide-toggle:hover, .slide-toggle:focus-visible { opacity: 1; border-color: var(--lime); color: var(--lime); }
+.slide-toggle svg { width: 13px; height: 13px; }
+.slide-toggle .icon-play { display: none; }
+.slideshow-paused .slide-toggle .icon-pause { display: none; }
+.slideshow-paused .slide-toggle .icon-play { display: block; }
+
+/* Reserved, not removed: hiding the disclosure with display would shorten the
+   figure on the two slides that do not need it and move everything under it. */
+.hero-caption {
+  grid-column: 2; align-self: center; text-align: right;
+  font-size: .8rem; color: rgba(255, 255, 255, .62);
+}
+.hero-caption.is-hidden { visibility: hidden; }
+
+/* A phone shows the photograph at full column width, where 16:9 is a
+   letterbox. 16:10 keeps it tall enough to read, and each crop shifts with it
+   because the amount being removed is different. */
 @media (max-width: 900px) {
-  .hero-art img { aspect-ratio: 16 / 10; object-position: center 30%; }
+  .slides { aspect-ratio: 16 / 10; }
+  .slide--living img   { object-position: center 30%; }
+  .slide--bed img      { object-position: center 40%; }
+  .slide--exterior img { object-position: center 48%; }
+  .hero-caption { grid-column: 1 / -1; text-align: left; }
+  /* Bigger targets on a touch screen, and the arrows move in from the edge
+     so a thumb reaching for one does not catch the screen edge gesture. */
+  .slide-arrow { width: 44px; height: 44px; }
+  .slide-arrow--prev { left: 8px; }
+  .slide-arrow--next { right: 8px; }
+  .slide-dot { width: 11px; height: 11px; }
+  .slide-toggle { width: 36px; height: 36px; }
+}
+
+/* No crossfade, and js/site.js does not autoplay either. */
+@media (prefers-reduced-motion: reduce) {
+  .slide { transition: none; }
 }
 @media (max-width: 900px) {
   /* The brief's stacking order is headline, photo, benefits, buttons. That

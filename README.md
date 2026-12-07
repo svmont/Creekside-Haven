@@ -723,25 +723,59 @@ a near-square corner reads as a photograph rather than as a card &mdash; and car
 The primary action is a lime rectangle at 6px; the secondary is a **text link**, not a second
 button, so one thing is unambiguously primary.
 
+### Three photographs, one frame
+
+The hero is a slideshow of three existing photographs, in this order:
+
+| | File | Why this one |
+| --- | --- | --- |
+| 1 | `interior-furnished.jpg` | living room, kitchen and dining in one frame |
+| 2 | `interior-2br-bed2.jpg` | chosen over `interior-2br-primary.jpg`: a real window and daylight rather than an open door and a mirror |
+| 3 | `community-exterior.jpg` | chosen over `home-hero.jpg`, because the entrance sign already appears in the lifestyle band one screen below |
+
+Only the first loads eagerly (`fetchpriority="high"`); the other two are `loading="lazy"`, so
+the slideshow costs the initial page load one image, the same as the still hero did.
+
 ### The crop is done by the frame, not by editing the file
 
-`interior-furnished.jpg` is untouched on disk, because it is also in the JSON-LD `image` list.
-The crop is `aspect-ratio` plus `object-fit: cover`, so the room is never stretched.
+The files are untouched on disk &mdash; `interior-furnished.jpg` is also in the JSON-LD `image`
+list. The crop is a fixed `aspect-ratio` box plus `object-fit: cover`, so no room is stretched
+and **the box never changes size, so a slide change cannot shift the page.**
 
-Read off the photograph before choosing it: the ceiling is blank above ~18%, the fan occupies
-0&ndash;12%, the dining chairs bottom out at ~55%, the sofa base at ~68%, and everything below
-~85% is empty floor and tile.
+Read off a photograph before choosing its position. For the living room: the ceiling is blank
+above ~18%, the fan occupies 0&ndash;12%, the dining chairs bottom out at ~55%, the sofa base at
+~68%, and everything below ~85% is empty floor and tile.
 
-| | Ratio | `object-position` | Removes |
-| --- | --- | --- | --- |
-| Desktop | `16 / 9` | `center 32%` | 50px of ceiling, 107px of foreground |
-| &le;900px | `16 / 10` | `center 30%` | 20px / 43px |
+| `object-position` | Desktop `16 / 9` | &le;900px `16 / 10` |
+| --- | --- | --- |
+| Living room | `center 32%` | `center 30%` |
+| Bedroom | `center 42%` | `center 40%` |
+| Exterior | `center 50%` | `center 48%` |
 
 A phone shows the photograph at full column width, where 16:9 is a letterbox; 16:10 keeps it
-tall enough to read. The two positions differ because the amount being removed differs.
+tall enough to read. The positions differ per image and per ratio because the amount being
+removed differs.
 
-**The photograph is a placeholder for a real model-unit shot.** It is virtually staged, and the
-disclosure under it is not optional &mdash; it travels with the image wherever the image goes.
+**The interiors are placeholders for real model-unit shots.** They are virtually staged, and the
+disclosure under them is not optional &mdash; it travels with the image wherever the image goes.
+
+### What the slideshow controls have to do
+
+The behaviours below are a contract, not preferences. Each is asserted in a Playwright run
+before shipping a change to `js/site.js`.
+
+- Crossfade every **7 seconds** (`data-interval`), 0.9s opacity transition.
+- **Hover or keyboard focus holds** the rotation; leaving resumes it.
+- The **pause button is a decision**, not a hold: once pressed, hovering and leaving does not
+  restart the rotation. That is why the script keeps `userPaused` and `held` apart.
+- `prefers-reduced-motion: reduce` **starts paused** and the transition is removed. The button
+  still works, so the slideshow is not taken away, only its autoplay.
+- `aria-live` on the slide list is `off` while rotating and `polite` once stopped, so a screen
+  reader is not interrupted every 7 seconds but does hear a slide the visitor chose.
+- The virtual-staging disclosure shows for staged slides only (`data-staged`), hidden with
+  **`visibility`, never `display`** &mdash; the exterior slide must not shorten the figure.
+- Tap targets: the dots are 9&ndash;11px marks with a **24px hit area** (`.slide-dot::after`), and
+  the 1rem gap keeps neighbouring targets from touching. Change that gap and the targets overlap.
 
 ### Mobile spacing
 
