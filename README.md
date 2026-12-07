@@ -861,6 +861,21 @@ page opens and closes on one colour. Its pair mirrors the hero's: a lime button 
 cream text link, one thing unambiguously primary. The band is on five pages and they all got the
 same treatment; each keeps its own headline and copy, only the homepage's was rewritten.
 
+Its headline is held to **`10.3em`, not a pixel width**, by `.cta-head-tight` on the home page.
+"See Creekside Haven" measures ~9.6em and "See Creekside Haven for" ~11.1em at every step of the
+heading's clamp, so 10.3em is the one width that always breaks after "Haven" and keeps the
+property name whole. The heading's font-size ramps 43.2&rarr;29.6px, so a fixed width would hold
+the break at one size and lose it at the next. `text-wrap` is reset to `initial` on this one
+heading because `balance` equalises the two lines, and that is exactly what pulled "Haven" down.
+Verified from 1600px to 390px; at 360px and below the line no longer fits and it wraps naturally,
+which is intended. The other four pages keep `30rem` and `balance`, as their headlines differ.
+
+The band carries the **divider between itself and the footer**, since the two are now the same
+green and the page would otherwise just run on. It is `rgba(255,255,255,.14)`, the same tone as
+the footer's own internal rule, which is 1.54:1 against the green. It sits on the band's bottom
+rather than the footer's top on purpose: `contact.html` and `thank-you.html` have a light section
+above the footer, where a light hairline would read as a stray highlight.
+
 ## Two rules the header and the card section lost to specificity
 
 Both were silent: the CSS was there, it read correctly, and neither did anything.

@@ -1068,11 +1068,25 @@ p + p { margin-top: .9rem; }
    and closes on one colour. The pair mirrors the hero's actions too, a lime
    button at 6px beside a cream text link, so one thing is primary in both. */
 .cta-band { background: var(--forest); color: #fff; }
+/* The band and the footer are the same green, so without this the page just
+   runs on. Same tone as the footer's own internal rule, 1.54:1 against the
+   green: a boundary you notice only once you look for it. It sits on the
+   band, not the footer, because contact and thank-you have a light section
+   above the footer where a light hairline would read as a stray highlight. */
+.cta-band { border-bottom: 1px solid rgba(255, 255, 255, .14); }
 .cta-band .container {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: 1.5rem; padding: clamp(2.2rem, 4vw, 3.2rem) 1.25rem;
 }
 .cta-band h2 { color: #fff; max-width: 30rem; text-wrap: balance; }
+/* "See Creekside Haven" measures ~9.6em and "See Creekside Haven for" ~11.1em
+   at every step of this heading's clamp, so 10.3em is the one width that
+   always breaks after Haven and keeps the property name whole. em, not px:
+   the heading's font-size scales 43.2 -> 29.6px and a fixed width would hold
+   the break at one size only. Balance is off because it equalises the two
+   lines, which is what pulled "Haven" down to the second line. Below ~360px
+   the line no longer fits and it wraps naturally, as intended. */
+.cta-band h2.cta-head-tight { max-width: 10.3em; text-wrap: initial; }
 .cta-band p { color: rgba(255,255,255,.85); margin-top: .5rem; max-width: 34rem; }
 .cta-band .btn-row { align-items: center; gap: 1.6rem; }
 .cta-band .btn { border-radius: 6px; }
