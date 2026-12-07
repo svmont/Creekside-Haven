@@ -573,9 +573,9 @@ The offer is three claims under one headline, on the card on `index.html` and `f
 
 | | |
 | --- | --- |
-| **Up to 4 Weeks FREE** | Rent specials vary by apartment and lease term. |
+| **Up to 4 Weeks FREE Rent** | Specials vary by apartment and lease term. |
 | **Less Upfront** | Qualified renters may skip the traditional $750 upfront security deposit. |
-| **Fewer Bills** | Fiber internet, water, trash and pest control included. |
+| **Fewer Monthly Bills** | Fiber internet, water, trash and pest control included. |
 
 The heading is centred, the three columns are equal, and each carries a brass **line** icon at
 30px &mdash; stroked, not filled, because a solid shape at that size out-shouts the heading under
@@ -625,7 +625,7 @@ lines deep.
 
 ### The fact strip under the hero
 
-**1 Bedroom / 2 Bedroom / Space / Schools.** Laundry came out of it on 2026-12-07: the hero's
+**1 Bedroom / 2 Bedroom / Spacious Floor Plans / Schools**, the rents carrying `/mo`. Laundry came out of it on 2026-12-07: the hero's
 own included line names the washer and dryer two inches above, and repeating it bought nothing
 while a price did not appear above the fold at all. Rent is the first thing a prospect looks
 for, so it is now the first two columns.
