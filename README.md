@@ -834,6 +834,26 @@ Everything that disappears should be a rule you meant to retire. Cross-check the
 against the markup before believing a rule is dead: `.section-head` is on 16 elements and
 `.section.sand` on 10.
 
+## Two rules the header and the card section lost to specificity
+
+Both were silent: the CSS was there, it read correctly, and neither did anything.
+
+**The header Apply Now.** `.nav a` is `(0,1,1)` and `.btn-primary` is `(0,1,0)`, so every
+declaration they share goes to the nav link. The button was rendering with the link's 999px pill
+and its `--ink-soft` grey-green text &mdash; **4.65:1 on lime**, where `--lime-ink` gives 11.58:1
+&mdash; and `.nav a:hover` `(0,2,1)` beat `.btn-primary:hover` `(0,2,0)`, so hovering turned it
+sand. The fix is `.nav .btn` `(0,2,0)` and `.nav .btn.btn-primary:hover` `(0,3,0)`. If the header
+button ever looks like a nav link again, this is why.
+
+**The pricing-card padding.** `.plan-previews` and `.section` are both `(0,1,0)`, and `.section`
+is declared ~200 lines later, so the later one won and the `.plan-previews` padding rule was dead
+code. It has to be `.section.plan-previews` to land. It sets **only `padding-top`**, so the
+bottom keeps `.section`'s value; setting the shorthand there would quietly change the bottom too.
+
+The lesson both share: **a rule that reads correctly is not a rule that applies.** Measure the
+computed style, do not read the stylesheet and assume. `getComputedStyle` on the live element is
+the only thing that settles it &mdash; the same check that caught the Sections regression below.
+
 ## The palette: lime, dark green, cream
 
 Taken from the roadside signage on 2026-12-07.
