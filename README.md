@@ -715,6 +715,43 @@ reader should say so. The icons are decorative and carry `aria-hidden`.
 could not do it &mdash; it borders in `currentColor`, which on the ivory background is near
 black.
 
+## The hero
+
+Solid `--forest`, no gradient. The photograph takes about 58% of the desktop row
+(`.67fr 1fr`), has a **6px** corner radius rather than the 30px the rest of the site uses &mdash;
+a near-square corner reads as a photograph rather than as a card &mdash; and carries no shadow.
+The primary action is a lime rectangle at 6px; the secondary is a **text link**, not a second
+button, so one thing is unambiguously primary.
+
+### The crop is done by the frame, not by editing the file
+
+`interior-furnished.jpg` is untouched on disk, because it is also in the JSON-LD `image` list.
+The crop is `aspect-ratio` plus `object-fit: cover`, so the room is never stretched.
+
+Read off the photograph before choosing it: the ceiling is blank above ~18%, the fan occupies
+0&ndash;12%, the dining chairs bottom out at ~55%, the sofa base at ~68%, and everything below
+~85% is empty floor and tile.
+
+| | Ratio | `object-position` | Removes |
+| --- | --- | --- | --- |
+| Desktop | `16 / 9` | `center 32%` | 50px of ceiling, 107px of foreground |
+| &le;900px | `16 / 10` | `center 30%` | 20px / 43px |
+
+A phone shows the photograph at full column width, where 16:9 is a letterbox; 16:10 keeps it
+tall enough to read. The two positions differ because the amount being removed differs.
+
+**The photograph is a placeholder for a real model-unit shot.** It is virtually staged, and the
+disclosure under it is not optional &mdash; it travels with the image wherever the image goes.
+
+### Mobile spacing
+
+The hero stacks label, headline, body, photograph, actions, which needs the figure to land
+inside the copy block: `.hero-copy` is `display: contents` and its children are ordered as
+siblings of the figure. Every gap is the flex `gap` and nothing else, which is why the override
+is **`.hero p.lede`** and not `.hero .lede` &mdash; the base rule is one specificity point higher,
+and its `margin-top` was stacking on the gap to give 43px under the headline where every other
+gap was 26.
+
 ## The hero headline breaks on two lines without a <br>
 
 `--container` is 1200px with a 3rem gutter. The hero row is `.85fr 1fr`, giving the photograph

@@ -51,7 +51,6 @@
   /* One quiet green. It ends on --forest-2, which is also the fact strip's
      background, so the two meet with no visible seam. The gold and teal
      radial glows that used to sit on top of this are gone. */
-  --grad-hero: linear-gradient(180deg, #012018 0%, #04291f 58%, #0a3f31 100%);
 }
 
 /* ------------------------------- Reset --------------------------------- */
@@ -223,10 +222,6 @@ p + p { margin-top: .9rem; }
   font-size: .82rem; letter-spacing: .1em; text-transform: uppercase;
   font-weight: 600; color: var(--lime);
 }
-/* Two lines, no box. */
-.hero-benefits { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: .6rem; }
-.hero-benefits li { display: flex; align-items: flex-start; gap: .62rem; font-size: 1.02rem; }
-.hero-benefits svg { width: 19px; height: 19px; flex: none; color: var(--lime); margin-top: .3rem; }
 .hero-art figcaption {
   margin-top: .7rem; font-size: .8rem; color: rgba(255, 255, 255, .62); text-align: right;
 }
@@ -263,11 +258,12 @@ p + p { margin-top: .9rem; }
 .preview-note { margin-top: 1rem; font-size: .88rem; color: var(--muted); }
 @media (max-width: 680px) { .preview-grid { grid-template-columns: 1fr; } }
 
-.hero { position: relative; background: var(--grad-hero); color: #fff; overflow: hidden; }
+.hero { position: relative; background: var(--forest); color: #fff; overflow: hidden; }
 .hero-inner {
   /* The photograph takes about 57% of the row: the brief's 55-60%, and enough
      that it reads as the subject rather than an illustration beside the text. */
-  display: grid; grid-template-columns: .85fr 1fr; gap: clamp(1.8rem, 3.2vw, 3rem);
+  /* The photograph takes about 60% of the row. */
+  display: grid; grid-template-columns: .67fr 1fr; gap: clamp(1.8rem, 3.2vw, 3rem);
   align-items: center;
   padding: clamp(2.6rem, 4.8vw, 4.4rem) 0 clamp(3rem, 5vw, 4.6rem);
 }
@@ -278,11 +274,7 @@ p + p { margin-top: .9rem; }
    text-wrap: balance only matters at the narrow end, where a sentence has to
    wrap however it is sized: it evens the two lines instead of leaving one word
    alone. Browsers without it fall back to ordinary wrapping. */
-/* Sized so "starts in Montgomery." -- the longer of the two lines -- fits the
-   copy column, which is what makes the headline read on two lines rather than
-   three. No <br>: text-wrap balance puts the break after "chapter" and lets a
-   phone wrap wherever it needs to. */
-.hero h1 { color: #fff; font-size: clamp(2.05rem, 3.5vw, 2.95rem); text-wrap: balance; }
+.hero h1 { color: #fff; font-size: clamp(2.1rem, 3.6vw, 3.05rem); text-wrap: balance; }
 .hero p.lede { font-size: clamp(1.05rem, 1.5vw, 1.22rem); color: rgba(255,255,255,.86); max-width: 34rem; margin-top: 1.1rem; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: .5rem;
@@ -292,14 +284,43 @@ p + p { margin-top: .9rem; }
   padding: .42rem .9rem; border-radius: 999px; margin-bottom: 1.1rem;
 }
 .eyebrow.dark { color: var(--moss); background: rgba(47, 107, 79, .09); border-color: rgba(47, 107, 79, .25); }
-.hero .btn-row { margin-top: 1.9rem; }
+/* Modestly rounded rectangles in the hero, not the pills the rest of the site
+   uses, and the secondary action is a text link rather than a second button so
+   one thing is clearly the primary. */
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; margin-top: 1.8rem; }
+.hero-actions .btn { border-radius: 6px; }
+.hero-link {
+  color: var(--cream); font-weight: 600; font-size: 1rem; text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, .4); padding-bottom: .18rem;
+  transition: border-color .18s ease, color .18s ease;
+}
+.hero-link:hover, .hero-link:focus-visible { color: var(--lime); border-bottom-color: var(--lime); }
 /* The rounding and the shadow belong to the image, not the figure: the figure
    also holds the staging disclosure, and clipping the figure cut it off. */
 .hero-art { margin: 0; }
+/* Cropped by the frame, not by editing the file: object-fit cover means the
+   room is never stretched and the asset stays byte-identical for the JSON-LD
+   image list and every other page that uses it.
+   Read off the photograph: the ceiling is blank above ~18%, the fan occupies
+   0-12%, the dining chairs bottom out at ~55%, the sofa base at ~68%, and
+   everything below ~85% is empty floor and tile. 16:9 removes 156px of the
+   1000, and 32% of that off the top (50px of ceiling, 107px of foreground)
+   takes the dead space from both ends without reaching either the sofa or the
+   dining table. */
 .hero-art img {
   width: 100%; height: auto; display: block;
-  border-radius: var(--radius-lg); box-shadow: var(--shadow);
-  border: 1px solid rgba(255, 255, 255, .14);
+  aspect-ratio: 16 / 9; object-fit: cover; object-position: center 32%;
+  /* 6px, not the 30px the rest of the site uses: a near-square corner reads
+     as a photograph rather than a card, which is the point of the crop. */
+  border-radius: 6px; box-shadow: none;
+  border: 1px solid rgba(255, 255, 255, .1);
+}
+/* A phone shows the photograph at the full column width, where 16:9 is a
+   letterbox. 16:10 keeps it tall enough to read while still trimming the
+   worst of the foreground, and it needs its own position because the amount
+   being removed is different. */
+@media (max-width: 900px) {
+  .hero-art img { aspect-ratio: 16 / 10; object-position: center 30%; }
 }
 @media (max-width: 900px) {
   /* The brief's stacking order is headline, photo, benefits, buttons. That
@@ -310,10 +331,12 @@ p + p { margin-top: .9rem; }
   .hero-copy { display: contents; }
   .hero-label   { order: 1; margin-bottom: 0; }
   .hero-inner h1 { order: 2; }
-  .hero .lede   { order: 3; margin-top: 0; }
+  /* .hero p.lede, not .hero .lede: the base rule is one specificity point
+     higher and its 1.1rem margin was stacking on the flex gap, giving 43px
+     under the headline where every other gap is 26. */
+  .hero p.lede  { order: 3; margin-top: 0; }
   .hero-art     { order: 4; }
-  .hero-benefits { order: 5; margin-top: 0; }
-  .hero .btn-row { order: 6; margin-top: 0; }
+  .hero-actions { order: 5; margin-top: 0; }
   .hero-art figcaption { text-align: left; }
 }
 /* Narrower than this, the 2.2rem floor above is wider than the column and the
