@@ -1021,19 +1021,39 @@ p + p { margin-top: .9rem; }
 .site-plan img { width: 100%; height: auto; display: block; border-radius: var(--radius-sm); }
 
 /* --------------------------------- FAQ ---------------------------------- */
-.faq { display: grid; gap: .8rem; }
+/* An accordion, not a stack of cards: no white fill, no shadow, no rounding.
+   The only structure is a hairline between rows, so the section background
+   reads straight through. Rules sit on the row, so the divider spans the
+   full width rather than stopping at a card edge. */
+.faq { display: grid; gap: 0; max-width: 54rem; margin-inline: auto; border-top: 1px solid var(--line); }
 .faq details {
-  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 1.05rem 1.3rem; box-shadow: var(--shadow-sm);
+  background: transparent; border: 0; border-bottom: 1px solid var(--line);
+  border-radius: 0; padding: 0; box-shadow: none;
 }
 .faq summary {
   cursor: pointer; font-weight: 600; font-size: 1.04rem; list-style: none;
-  display: flex; justify-content: space-between; gap: 1rem; align-items: center;
+  display: flex; justify-content: space-between; gap: 1.25rem; align-items: center;
+  /* A generous row: 1.15rem of padding puts every row over 56px tall, so the
+     whole width of it is the target, not just the words. */
+  padding: 1.15rem .25rem; min-height: 56px; color: var(--forest);
+  transition: color .16s ease;
 }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; font-size: 1.5rem; color: var(--moss); line-height: 1; }
-.faq details[open] summary::after { content: "\2013"; }
-.faq details p { margin-top: .7rem; color: var(--muted); }
+.faq summary:hover { color: var(--moss); }
+/* details/summary already gives arrow-key-free keyboard operation: summary is
+   focusable and Enter/Space toggle it. This only makes the focus visible. */
+.faq summary:focus-visible { outline: 2px solid var(--moss); outline-offset: 3px; border-radius: 2px; }
+.faq summary::after {
+  content: "+"; flex: none; width: 28px; height: 28px;
+  display: grid; place-items: center; border: 1px solid var(--line);
+  border-radius: 50%; font-size: 1.15rem; font-weight: 500; line-height: 1;
+  color: var(--moss); transition: border-color .16s ease, color .16s ease;
+}
+/* U+2212 minus, not a hyphen or an en dash: it is drawn at the same width and
+   optical weight as the plus, so the control does not jump when it toggles. */
+.faq details[open] summary::after { content: "\2212"; border-color: var(--moss); }
+.faq summary:hover::after { border-color: var(--moss); }
+.faq details p { margin-top: 0; padding: 0 3.5rem 1.3rem .25rem; color: var(--muted); max-width: 62ch; }
 
 /* ------------------------------ Quote card ------------------------------ */
 .quote-card {
@@ -1044,13 +1064,27 @@ p + p { margin-top: .9rem; }
 .quote-card footer { margin-top: .9rem; font-size: .9rem; color: var(--muted); font-weight: 600; }
 
 /* ------------------------------- CTA band -------------------------------- */
-.cta-band { background: var(--forest-2); color: #fff; }
+/* --forest, the same dark green as the hero, not --forest-2: the page opens
+   and closes on one colour. The pair mirrors the hero's actions too, a lime
+   button at 6px beside a cream text link, so one thing is primary in both. */
+.cta-band { background: var(--forest); color: #fff; }
 .cta-band .container {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: 1.5rem; padding: clamp(2.2rem, 4vw, 3.2rem) 1.25rem;
 }
-.cta-band h2 { color: #fff; max-width: 30rem; }
+.cta-band h2 { color: #fff; max-width: 30rem; text-wrap: balance; }
 .cta-band p { color: rgba(255,255,255,.85); margin-top: .5rem; max-width: 34rem; }
+.cta-band .btn-row { align-items: center; gap: 1.6rem; }
+.cta-band .btn { border-radius: 6px; }
+.cta-link {
+  display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap;
+  color: var(--cream); font-weight: 600; font-size: 1.02rem;
+  text-decoration: none; padding: .35rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .45);
+  transition: border-color .16s ease, color .16s ease;
+}
+.cta-link:hover { color: #fff; border-bottom-color: #fff; }
+.cta-link:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; border-radius: 2px; }
 
 /* ---------------------------- Move-in special ---------------------------- */
 /* Temporary, like .promo-bar above. When the concession ends, delete the
@@ -1191,7 +1225,7 @@ p + p { margin-top: .9rem; }
 
 /* -------------------------------- Footer --------------------------------- */
 .site-footer { background: var(--forest); color: rgba(255,255,255,.78); padding: 3.2rem 0 2rem; }
-.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 2rem; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.1fr; gap: 2rem; }
 @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 540px) { .footer-grid { grid-template-columns: 1fr; } }
 .site-footer h4 {
@@ -1201,8 +1235,14 @@ p + p { margin-top: .9rem; }
 .site-footer a { color: rgba(255,255,255,.78); text-decoration: none; }
 .site-footer a:hover { color: #fff; text-decoration: underline; }
 .site-footer ul { list-style: none; padding: 0; display: grid; gap: .5rem; font-size: .96rem; }
-.footer-brand .brand-name { color: #fff; }
-.footer-brand .brand-sub { color: var(--lime); }
+/* Stacked, not side by side. Beside a fixed 104px seal the name had about
+   150px to live in at 1024px and broke onto three ragged lines. Stacking gives
+   it the whole column at every width, so it breaks once, in the same place. */
+.footer-brand .brand { display: grid; justify-items: start; gap: .9rem; margin-right: 0; }
+.footer-brand .brand-seal { width: 88px; height: 88px; }
+.footer-brand .brand-text { line-height: 1.12; }
+.footer-brand .brand-name { color: #fff; font-size: 1.3rem; text-wrap: balance; }
+.footer-brand .brand-sub { color: var(--lime); margin-top: .3rem; }
 .footer-brand p { font-size: .95rem; margin-top: .9rem; max-width: 24rem; }
 .footer-bottom {
   border-top: 1px solid rgba(255,255,255,.14); margin-top: 2.4rem; padding-top: 1.4rem;

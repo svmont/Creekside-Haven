@@ -834,6 +834,33 @@ Everything that disappears should be a rule you meant to retire. Cross-check the
 against the markup before believing a rule is dead: `.section-head` is on 16 elements and
 `.section.sand` on 10.
 
+## The FAQ accordion and the closing band
+
+**The FAQ** is rows on the section background, not cards: no white fill, no shadow, no rounding,
+one hairline between rows. The section stays `sand`. It was tempting to make it `--cream` to the
+letter of the brief, but `.journey-section` above it is already cream and the two would have
+merged into one long light block &mdash; the sand band is what separates the journey from the
+closing band.
+
+Rows are `.faq details` with the border on the row, so the divider spans the full width instead
+of stopping at a card edge. Every row clears 56px, so the row is the target, not the words.
+The control is U+2212 MINUS, **not** a hyphen or an en dash: it is drawn at the same width and
+optical weight as the plus, so the glyph does not jump when a row toggles.
+
+Keyboard behaviour is native. `<details>/<summary>` is focusable and Enter and Space toggle it
+with no script at all, which is why there is none &mdash; the CSS only makes the focus ring
+visible. **Do not replace this with buttons and JavaScript.** It would be more code for less
+accessibility.
+
+Contrast on sand: question 5.59:1, answer 5.41:1, the +/&minus; glyph 5.59:1. The hairline and
+the ring around the glyph are deliberately faint; the glyph carries the open/closed state, so
+the control is identifiable without them.
+
+**The closing band** uses `--forest`, the same dark green as the hero, not `--forest-2`, so the
+page opens and closes on one colour. Its pair mirrors the hero's: a lime button at 6px beside a
+cream text link, one thing unambiguously primary. The band is on five pages and they all got the
+same treatment; each keeps its own headline and copy, only the homepage's was rewritten.
+
 ## Two rules the header and the card section lost to specificity
 
 Both were silent: the CSS was there, it read correctly, and neither did anything.
