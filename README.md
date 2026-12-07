@@ -773,6 +773,33 @@ the layout has already stacked and the headline wraps naturally.
 hover effect is the arrow sliding out (`gap` widening) and the underline darkening &mdash; no
 transform on the text itself, which would reflow it.
 
+## Deleting CSS with a regex: what it cost, and the check that catches it
+
+On 2026-12-07 a regex meant to retire the `.facts` rules took the whole **Sections** block with
+it. `.section` lost its padding and `.section.forest` lost its background, so the
+community-features section rendered white &mdash; which put its lime checkmarks on cream at
+**1.29:1**. It shipped, and it was spotted in a screenshot, not by me.
+
+Two things to take from it.
+
+**An automated check told me, and I talked myself out of it.** The lime audit had been flagging
+those exact elements for two commits. I decided it was a false positive from a buggy ancestor
+walk, and the walk *was* buggy &mdash; it ignored the element's own background and treated a
+translucent fill as the backdrop. But it was also right. **Fix the instrument, then believe it.**
+It now returns `none`, from 67 lime-coloured elements across all seven pages.
+
+**Diff the selectors, not the diff.** Before and after any sweeping CSS deletion:
+
+```
+git show <before>:css/site.css | grep -o '^[.#@a-zA-Z][^{]*{' | sed 's/ *{$//' | sort -u > /tmp/before.txt
+grep -o '^[.#@a-zA-Z][^{]*{' css/site.css | sed 's/ *{$//' | sort -u > /tmp/after.txt
+comm -23 /tmp/before.txt /tmp/after.txt
+```
+
+Everything that disappears should be a rule you meant to retire. Cross-check the survivors
+against the markup before believing a rule is dead: `.section-head` is on 16 elements and
+`.section.sand` on 10.
+
 ## The palette: lime, dark green, cream
 
 Taken from the roadside signage on 2026-12-07.

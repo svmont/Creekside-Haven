@@ -357,6 +357,23 @@ p + p { margin-top: .9rem; }
   .intro-figure { order: -1; }
 }
 
+/* ------------------------------ Sections -------------------------------- */
+/* Restored 2026-12-07. A regex that was meant to retire the .facts rules took
+   this whole block with it, which left .section with no padding and, worse,
+   .section.forest with no background -- so the community-features section
+   rendered its lime checkmarks on cream at 1.29:1. If a rule here ever looks
+   redundant, check the markup before deleting it: .section-head is on 16
+   elements and .section.sand on 10. */
+.section { padding: clamp(3.4rem, 6.5vw, 5.6rem) 0; }
+.section.sand { background: var(--sand); }
+.section.forest { background: var(--forest); color: #fff; }
+.section.forest h2, .section.forest h3 { color: #fff; }
+.section.forest .muted { color: rgba(255, 255, 255, .72); }
+.section-head { max-width: 46rem; margin-bottom: 2.4rem; }
+.section-head.center { margin-inline: auto; }
+.section-head p { color: var(--muted); margin-top: .85rem; font-size: 1.06rem; }
+.section.forest .section-head p { color: rgba(255, 255, 255, .76); }
+
 .grid { display: grid; gap: 1.4rem; }
 .grid-2 { grid-template-columns: repeat(2, 1fr); }
 .grid-3 { grid-template-columns: repeat(3, 1fr); }
