@@ -178,7 +178,12 @@ p + p { margin-top: .9rem; }
 }
 .nav a:hover { background: var(--sand); color: var(--forest); }
 .nav a.active { color: var(--forest); font-weight: 600; }
-.nav .btn { margin-left: .4rem; }
+/* .nav a is (0,1,1) and beats .btn-primary (0,1,0), so the header button was
+   taking the nav link's grey-green text and 999px pill, and .nav a:hover was
+   turning it sand on hover. These three lines put it back on the brief: the
+   same 6px corner and --lime-ink text as the hero's Schedule a Tour. */
+.nav .btn { margin-left: .4rem; border-radius: 6px; color: var(--lime-ink); }
+.nav .btn.btn-primary:hover { background: #b2e526; color: var(--lime-ink); }
 .nav-phone {
   display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap;
   font-weight: 600; color: var(--forest); text-decoration: none; font-size: .97rem;
@@ -227,7 +232,11 @@ p + p { margin-top: .9rem; }
 }
 
 /* ------------------------- Floor plan previews -------------------------- */
-.plan-previews { padding: clamp(2.4rem, 4vw, 3.4rem) 0 clamp(1.6rem, 2.6vw, 2.2rem); }
+/* .section (0,1,0) is declared later in this file, so a plain .plan-previews
+   padding rule here is dead; it has to be .section.plan-previews (0,2,0) to
+   land. Only padding-top is set, so the bottom stays exactly as .section has
+   it. The value is .section's own ramp less 20px at every width. */
+.section.plan-previews { padding-top: clamp(2.15rem, 6.5vw - 20px, 4.35rem); }
 .preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2vw, 1.6rem); }
 .plan-preview {
   display: block; text-decoration: none; color: inherit;
