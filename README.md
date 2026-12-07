@@ -688,6 +688,33 @@ the pop-up, which are wholly tied to the concession and should come out with it.
 stay. A concession advertised after it has expired is worse than never having advertised one,
 because the first thing it costs is the prospect's trust on the call.
 
+## Leasing made simple: the three-step journey
+
+**`.journey` is its own component, not a restyle of `.step`.** `apply.html` still uses `.step`
+for its four numbered items, with the teal gradient squares, and redefining `.step` would have
+moved that page without anyone asking. The two look different as a result; unify them by
+converting `apply.html` to `.journey`, never by editing `.step`.
+
+The row is three equal columns, each a forest circle at 108px holding a brass line icon, with
+the step label, heading and one sentence under it.
+
+**The dashed connector is one line behind the row**, not three segments between pairs. With
+equal columns the first and last icon centres sit at 1/6 and 5/6 of the row, so `.journey::before`
+spans `left: 16.667%` to `right: 16.667%` at the icons' own centre height. The icons are opaque
+and sit above it on `z-index: 1`, which is what makes it read as joining them rather than
+passing behind them.
+
+**On a phone it becomes a vertical timeline** &mdash; icon left, text right &mdash; and the
+horizontal connector is replaced by a dashed left border on each step but the last, running from
+under one icon to the next.
+
+The markup is an `<ol>` of `<li>`, because three numbered steps in order are a list and a screen
+reader should say so. The icons are decorative and carry `aria-hidden`.
+
+**`.btn-outline`** was added for the secondary action: forest border and forest text. `.btn-ghost`
+could not do it &mdash; it borders in `currentColor`, which on the ivory background is near
+black.
+
 ## The home page, in order
 
 1. **Hero** &mdash; headline, paragraph, the included line, two buttons.

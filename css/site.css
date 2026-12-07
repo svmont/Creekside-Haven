@@ -114,6 +114,11 @@ p + p { margin-top: .9rem; }
 .btn-ghost { background: transparent; color: inherit; border-color: currentColor; box-shadow: none; }
 .btn-ghost:hover { background: rgba(255,255,255,.12); }
 .btn-light { background: #fff; color: var(--forest); }
+.btn-outline {
+  background: transparent; color: var(--forest);
+  border-color: var(--forest); box-shadow: none;
+}
+.btn-outline:hover { background: var(--forest); color: #fff; }
 .btn-sm { padding: .6rem 1.15rem; font-size: .93rem; }
 .btn-lg { padding: 1rem 2rem; font-size: 1.06rem; }
 .btn-row { display: flex; flex-wrap: wrap; gap: .8rem; }
@@ -633,6 +638,57 @@ p + p { margin-top: .9rem; }
 .step h3 { margin-bottom: .3rem; }
 .step p { color: var(--muted); }
 .section.forest .step p { color: rgba(255,255,255,.74); }
+
+/* --------------------- Leasing made simple (journey) -------------------- */
+/* Its own component, not a restyle of .step: apply.html still uses .step for
+   its four numbered items and must not move. */
+.journey-section .section-head { margin-left: auto; margin-right: auto; }
+.journey {
+  position: relative; list-style: none; margin: clamp(2.2rem, 4vw, 3.2rem) 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.6rem, 3vw, 2.6rem);
+}
+/* The connector. One line behind the row rather than three segments between
+   pairs: with equal columns the first and last icon centres sit at 1/6 and
+   5/6, so those are the ends. The icons are opaque and sit above it, which is
+   what makes it read as joining them rather than passing behind. */
+.journey::before {
+  content: ""; position: absolute; z-index: 0;
+  top: 54px; left: 16.667%; right: 16.667%;
+  border-top: 2px dashed rgba(192, 138, 62, .55);
+}
+.journey-step { position: relative; z-index: 1; text-align: center; }
+.journey-icon {
+  display: grid; place-items: center; margin: 0 auto;
+  width: 108px; height: 108px; border-radius: 50%;
+  background: var(--forest); color: var(--brass-2);
+}
+.journey-icon svg { width: 44px; height: 44px; }
+.journey-num {
+  display: block; margin-top: 1.15rem;
+  font-size: .72rem; letter-spacing: .19em; text-transform: uppercase;
+  font-weight: 700; color: var(--brass);
+}
+.journey-body h3 { margin-top: .5rem; font-size: 1.22rem; color: var(--forest); }
+.journey-body p { margin-top: .5rem; color: var(--muted); max-width: 20rem; margin-inline: auto; }
+
+/* A vertical timeline on a phone: icon left, text right, the dashed line
+   running down between one icon and the next. */
+@media (max-width: 760px) {
+  .journey { grid-template-columns: 1fr; gap: 1.9rem; }
+  .journey::before { display: none; }
+  .journey-step {
+    display: grid; grid-template-columns: auto 1fr;
+    gap: 1.15rem; align-items: start; text-align: left;
+  }
+  .journey-icon { width: 68px; height: 68px; }
+  .journey-icon svg { width: 29px; height: 29px; }
+  .journey-step:not(:last-child)::after {
+    content: ""; position: absolute; left: 33px; top: 76px; bottom: -1.9rem;
+    border-left: 2px dashed rgba(192, 138, 62, .55);
+  }
+  .journey-num { margin-top: .15rem; }
+  .journey-body p { margin-inline: 0; max-width: none; }
+}
 
 /* -------------------------------- Forms --------------------------------- */
 .form-card {
