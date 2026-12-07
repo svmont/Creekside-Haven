@@ -573,9 +573,14 @@ The offer is three claims under one headline, on the card on `index.html` and `f
 
 | | |
 | --- | --- |
-| **Up to 4 Weeks FREE Rent** | Special varies by apartment and lease term. |
-| **Flexible Security Deposit Options** | Qualified renters may be able to skip the traditional $750 upfront security deposit. |
-| **More Included in Your Rent** | Fiber internet, water, trash and pest control included. |
+| **Up to 4 Weeks FREE** | Rent specials vary by apartment and lease term. |
+| **Less Upfront** | Qualified renters may skip the traditional $750 upfront security deposit. |
+| **Fewer Bills** | Fiber internet, water, trash and pest control included. |
+
+The heading is centred, the three columns are equal, and each carries a brass **line** icon at
+30px &mdash; stroked, not filled, because a solid shape at that size out-shouts the heading under
+it. `.special-item` is a centred flex column, so a column reads top to bottom: icon, heading,
+one sentence.
 
 Disclaimer under it: *"Leasing specials vary by apartment, availability and lease term. Security
 deposit alternatives are subject to eligibility, fees and program terms."*
@@ -604,10 +609,26 @@ also on `apply.html`, on the security deposit line in the fees list, which would
 
 ### The other two places
 
-`.promo-bar` sits above the sticky header on all seven pages: **"Move In for Less &mdash; Ask
-about our leasing specials"**, linking to `contact.html`. The whole bar is the link, not a few
-words of it. It is above the header rather than inside it so that it scrolls away once read
-instead of eating height on every screen for the whole visit.
+`.promo-bar` sits above the sticky header on all seven pages: **"Up to 4 Weeks FREE Rent +
+Flexible Security Deposit Options"**. The whole bar is the link, not a few words of it. It is
+above the header rather than inside it so that it scrolls away once read instead of eating
+height on every screen for the whole visit.
+
+**It links to the offer, not the form:** `#specials` on `index.html` and `floor-plans.html`,
+`index.html#specials` everywhere else. `#specials` carries `scroll-margin-top: 92px` because the
+header is sticky and the anchor would otherwise land with the top of the card underneath it.
+Measured after the change: 105px of clearance at 1360, 67px at 390, where the header is two
+lines deep.
+
+**No provider is named and no eligibility is promised.** "Qualified renters may skip", never
+"no deposit" or "waived", and "subject to eligibility, fees and program terms" travels with it.
+
+### The fact strip under the hero
+
+**1 Bedroom / 2 Bedroom / Space / Schools.** Laundry came out of it on 2026-12-07: the hero's
+own included line names the washer and dryer two inches above, and repeating it bought nothing
+while a price did not appear above the fold at all. Rent is the first thing a prospect looks
+for, so it is now the first two columns.
 
 The **welcome pop-up** on `index.html` carries the same headline, and its copy names the
 concession with the qualifier attached: *"Up to 4 weeks free rent, plus flexible security
