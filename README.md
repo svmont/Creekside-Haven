@@ -800,6 +800,14 @@ is **`.hero p.lede`** and not `.hero .lede` &mdash; the base rule is one specifi
 and its `margin-top` was stacking on the gap to give 43px under the headline where every other
 gap was 26.
 
+The body is **two paragraphs inside `.hero-lede`**: the sentence, and the included-utilities line
+at weight 600 in `--cream`. They are wrapped because `.hero-copy` is `display: contents`, so an
+unwrapped second paragraph would become a flex item of its own &mdash; it would default to
+`order: 0` and jump above the label, and the 1.6rem column gap would push it as far from its own
+sentence as the photograph is. Wrapped, `.hero-lede` is the single ordered item and the gap
+between the two lines is its own `0.7rem`. Measured on mobile: every structural gap 26px, the
+utilities line 11px under its sentence.
+
 ## The hero headline breaks on two lines without a <br>
 
 `--container` is 1200px with a 3rem gutter. The hero row is `.85fr 1fr`, giving the photograph
