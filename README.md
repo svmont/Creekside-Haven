@@ -567,63 +567,51 @@ Two things found while wiring it up that are worth keeping:
   not drive bidding, but they inflate the headline figure. Judge the campaign on `tour_request`
   and `phone_click` alone.
 
-## The leasing special: three places, one offer
+## Move In for Less: the offer block, and what is temporary in it
 
-`.promo-bar` sits above the sticky header on all seven pages: **"Ask about our leasing
-specials"**, linking to `contact.html`. The whole bar is the link, not a few words of it &mdash;
-a concession is the reason someone calls, so the target should be large.
+The offer is three claims under one headline, on the card on `index.html` and `floor-plans.html`:
 
-**The figure came out on 2026-12-07**, on the property's instruction: everything that used to
-read "Up to 4 Weeks Free" now reads "Ask about our leasing specials" &mdash; the bar, the card
-headline on `index.html` and `floor-plans.html`, and the pop-up. The trade is deliberate and it
-is not free: a number is a reason to call and an invitation to ask is not, so this converts less
-well. It buys room to vary the concession by home, by term and by applicant without the site
-having promised anything. Put a figure back the moment there is one that can be honoured for
-everyone who asks.
+| | |
+| --- | --- |
+| **Up to 4 Weeks FREE Rent** | Special varies by apartment and lease term. |
+| **Flexible Security Deposit Options** | Qualified renters may be able to skip the traditional $750 upfront security deposit. |
+| **More Included in Your Rent** | Fiber internet, water, trash and pest control included. |
 
-The `white-space: nowrap` that held the old headline on one line is gone with it. It applied
-above 1020px, and the replacement is 30 characters, which would have run out of the card at
-exactly the widths the rule covered.
+Disclaimer under it: *"Leasing specials vary by apartment, availability and lease term. Security
+deposit alternatives are subject to eligibility, fees and program terms."*
 
-It is above the header rather than inside it so that it scrolls away once read instead of eating
-height on every screen for the whole visit.
+### Only the first one is temporary, and the markup says so
 
-Two other pieces carry the same offer:
+The rent concession **is not the same for every apartment or every lease term**, and nothing may
+imply it is. That is why the figure never appears without its qualifier beside it, and why the
+first sentence of the disclaimer exists.
 
-- **`<section class="specials">`** directly under the fact strip on `index.html`, and under the
-  two plans on `floor-plans.html` where the prices are. A green card on sand: the headline
-  **Up to 4 Weeks Free** in brass, the application-fee line, a gold **Schedule a Tour** button,
-  and the phone number under it as an underlined text link rather than a second button, so the
-  tour is unmistakably the primary action. The circular **Move-In Specials** seal that used to
-  sit on the left is gone: it was the one piece of the page borrowed wholesale from the printed
-  flyer, and without it the card is quieter and reads in one pass.
+Everything belonging to that concession carries **`class="is-promo"`**: the first `.special-item`
+and the first sentence of `.special-terms`. **When the rent promotion ends, delete every
+`is-promo` node in the card and nothing else.** What remains &mdash; the deposit alternative and
+the included utilities &mdash; is permanent and must survive it.
 
-  The headline is `white-space: nowrap` above 1020px and wraps normally below. Two concrete
-  numbers decide that breakpoint: at 1021px the card is still side by side and the headline
-  measures about 430px against a body column of roughly 560px, so it fits; under it the card
-  stacks and nowrap would push a phone sideways.
-- **`<dialog class="welcome">`** on `index.html` only: a cream card over a dimmed page, 1.4
-  seconds after arrival, once per browser session.
+That deletion is tested, not assumed: removing the `is-promo` nodes leaves two items, a
+disclaimer that correctly begins "Security deposit alternatives&hellip;", and a card that still
+looks deliberate. `.special-list` uses `repeat(auto-fit, minmax(15rem, 1fr))` rather than
+`repeat(3, 1fr)` precisely so the two survivors widen to fill the row instead of leaving a dead
+third column.
 
-### The close button is a plain button, and must stay one
+**The deposit alternative is a programme, not a discount.** Say "may be able to", never "no
+deposit", and keep "subject to eligibility, fees and program terms" wherever it appears. It is
+also on `apply.html`, on the security deposit line in the fees list, which would otherwise read
+`$750` flat and contradict the card.
 
-It was a `<button type="submit">` inside `<form method="dialog">`, which is the tidy way to
-close a `<dialog>` without JavaScript. It cost far more than it bought.
+### The other two places
 
-The browser fires a **submit event** on a `method="dialog"` form, and GA4 enhanced measurement
-counts every submit event on the page as **`form_submit`**. So from 2026-11-20, when the pop-up
-went live, every visitor who dismissed it was recorded as having submitted a form. By 2026-12-05
-`form_submit` stood at **91 events from 73 users** while the inbox had received nothing, and the
-event's own chart sat flat at zero until the day the pop-up shipped.
+`.promo-bar` sits above the sticky header on all seven pages: **"Move In for Less &mdash; Ask
+about our leasing specials"**, linking to `contact.html`. The whole bar is the link, not a few
+words of it. It is above the header rather than inside it so that it scrolls away once read
+instead of eating height on every screen for the whole visit.
 
-What it bought was nothing at all: the dialog only ever opens from `showModal()`, so a visitor
-without JavaScript never sees it and never needs to close it.
-
-**Do not restore the form wrapper.** Closing is handled by a click listener in `js/site.js`.
-`.welcome-close-wrap` is `display: contents` so the markup change does not touch the layout.
-
-More generally: **any `<form>` added to these pages is counted by GA4**, whatever it is for.
-Before adding one for a non-form purpose, check what it does to `form_submit`.
+The **welcome pop-up** on `index.html` carries the same headline, and its copy names the
+concession with the qualifier attached: *"Up to 4 weeks free rent, plus flexible security
+deposit options. Specials vary by apartment and lease term."*
 
 ### The pop-up
 
@@ -652,38 +640,32 @@ a failed write as "show again next page". Either beats a script error.
 Opening fires a `promo_view` GA4 event tagged with the key, so the pop-up's reach can be compared
 against `tour_request` later.
 
-**A special has an end date and the website will not remember it.** When this one finishes,
-remove the `<a class="promo-bar">` block from all seven pages, the `<section class="specials">`
-from `index.html` and `floor-plans.html`, and the `<dialog class="welcome">` from `index.html`;
-the three CSS blocks can stay. Also take the credited-back clause off the application fee line in
-`apply.html`. A concession advertised after it has expired is worse than never having advertised
-one, because the first thing it costs is the prospect's trust on the call.
+### The close button is a plain button, and must stay one
 
-**The $45 application fee credit is still advertised as a figure**, on the card and in
-`apply.html`. It survived the removal of the four weeks because nobody asked for it to go, and
-because it is a fixed amount that does not vary the way a rent concession does. If the intent is
-that no concession amount appears anywhere, that line goes too &mdash; say so and it comes out
-of both places.
+It was a `<button type="submit">` inside `<form method="dialog">`, which is the tidy way to
+close a `<dialog>` without JavaScript. It cost far more than it bought.
 
-## The coordinates in the structured data
+The browser fires a **submit event** on a `method="dialog"` form, and GA4 enhanced measurement
+counts every submit event on the page as **`form_submit`**. So from 2026-11-20, when the pop-up
+went live, every visitor who dismissed it was recorded as having submitted a form. By 2026-12-05
+`form_submit` stood at **91 events from 73 users** while the inbox had received nothing, and the
+event's own chart sat flat at zero until the day the pop-up shipped.
 
-`geo` on the `ApartmentComplex` block is **30.402911, -95.692062**, taken on 2026-11-20 from the
-pin on the property's own Google Business Profile, which is the verified location and the only
-source worth using.
+What it bought was nothing at all: the dialog only ever opens from `showModal()`, so a visitor
+without JavaScript never sees it and never needs to close it.
 
-They replace a pair that had been in the file since October, carried over from whatever the
-neighbourhood map was centred on at the time: **30.40151, -95.69559**, which is **373 m away**
-&mdash; 156 m south and 339 m west of the real pin. That is the width of the whole community and
-then some, and it had been telling Google the property sits somewhere it does not.
+**Do not restore the form wrapper.** Closing is handled by a click listener in `js/site.js`.
+`.welcome-close-wrap` is `display: contents` so the markup change does not touch the layout.
 
-Six decimal places is about 0.1 m. More than that is noise: the pin was given to fifteen, and the
-extra digits describe a point inside a brick.
+More generally: **any `<form>` added to these pages is counted by GA4**, whatever it is for.
+Before adding one for a non-form purpose, check what it does to `form_submit`.
 
-**Never guess this pair, and never take it from a map embed.** If it has to be replaced, get it
-from the Business Profile again: open the property in Google Maps, right-click the pin, and the
-latitude and longitude are the first item in the menu. A wrong `geo` is worse than none at all,
-because it overrides the geocoding Google would otherwise do from the address and does so with
-more confidence than the address alone would carry.
+### When the rent promotion ends
+
+Delete every `is-promo` node in the card on both pages, and decide separately about the bar and
+the pop-up, which are wholly tied to the concession and should come out with it. The CSS can
+stay. A concession advertised after it has expired is worse than never having advertised one,
+because the first thing it costs is the prospect's trust on the call.
 
 ## The home page, in order
 
