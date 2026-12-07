@@ -328,7 +328,7 @@ p + p { margin-top: .9rem; }
 }
 .slide--living img   { object-position: center 32%; }
 .slide--bed img      { object-position: center 42%; }
-.slide--exterior img { object-position: center 50%; }
+.slide--exterior img { object-position: center 35%; }
 
 .slide-arrow {
   position: absolute; top: 50%; transform: translateY(-50%);
@@ -380,7 +380,7 @@ p + p { margin-top: .9rem; }
   .slides { aspect-ratio: 16 / 10; }
   .slide--living img   { object-position: center 30%; }
   .slide--bed img      { object-position: center 40%; }
-  .slide--exterior img { object-position: center 48%; }
+  .slide--exterior img { object-position: center 33%; }
   .hero-caption { grid-column: 1 / -1; text-align: left; }
   /* Bigger targets on a touch screen, and the arrows move in from the edge
      so a thumb reaching for one does not catch the screen edge gesture. */

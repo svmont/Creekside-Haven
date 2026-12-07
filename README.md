@@ -729,9 +729,15 @@ The hero is a slideshow of three existing photographs, in this order:
 
 | | File | Why this one |
 | --- | --- | --- |
-| 1 | `interior-furnished.jpg` | living room, kitchen and dining in one frame |
-| 2 | `interior-2br-bed2.jpg` | chosen over `interior-2br-primary.jpg`: a real window and daylight rather than an open door and a mirror |
-| 3 | `community-exterior.jpg` | chosen over `home-hero.jpg`, because the entrance sign already appears in the lifestyle band one screen below |
+| 1 | `community-exterior.jpg` | the buildings first: what the place *is*, before what a home in it looks like. Chosen over `home-hero.jpg`, because the entrance sign already appears in the lifestyle band one screen below |
+| 2 | `interior-furnished.jpg` | living room, kitchen and dining in one frame |
+| 3 | `interior-2br-bed2.jpg` | chosen over `interior-2br-primary.jpg`: a real window and daylight rather than an open door and a mirror |
+
+**The order is load-bearing in three places.** Reorder these and all three have to move with
+them: the eager/`fetchpriority="high"` image must be whichever is first (the others stay lazy);
+`aria-label="N of 3"` must match the new positions; and the disclosure's opening state must match
+slide one's `data-staged`. The script now calls `show(0)` on init so the third one corrects
+itself from the data, but the markup should still be right on its own.
 
 Only the first loads eagerly (`fetchpriority="high"`); the other two are `loading="lazy"`, so
 the slideshow costs the initial page load one image, the same as the still hero did.
@@ -750,11 +756,19 @@ above ~18%, the fan occupies 0&ndash;12%, the dining chairs bottom out at ~55%, 
 | --- | --- | --- |
 | Living room | `center 32%` | `center 30%` |
 | Bedroom | `center 42%` | `center 40%` |
-| Exterior | `center 50%` | `center 48%` |
+| Exterior | `center 35%` | `center 33%` |
 
 A phone shows the photograph at full column width, where 16:9 is a letterbox; 16:10 keeps it
 tall enough to read. The positions differ per image and per ratio because the amount being
 removed differs.
+
+For the exterior, read the bands off the photograph: sky to ~13%, rooflines 13&ndash;20%, the
+carport 50&ndash;63%, cars to ~68%, grass and curb 70&ndash;78%, and **foreground pavement from
+~78% down** &mdash; about a fifth of the frame. 16:9 only crops 15.5% in total, so the whole
+budget is in where that 15.5% is spent. At `50%` it was split evenly and the roof apex sat about
+6% of the frame height from the top edge, which is tight. `35%` takes 5.4% off the top and 10.1%
+off the bottom: the roofline gets ~9% of clearance, the carport and cars stay whole, and the
+emptiest pavement goes.
 
 **The interiors are placeholders for real model-unit shots.** They are virtually staged, and the
 disclosure under them is not optional &mdash; it travels with the image wherever the image goes.

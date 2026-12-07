@@ -256,6 +256,11 @@
 
     function tick() { show(index + 1); }
 
+    /* Set the opening state from data-staged rather than trusting the markup.
+       The first slide is not always a staged one, and when it is not, the
+       disclosure must start hidden. */
+    show(0);
+
     function run() {
       stop();
       if (userPaused || held) { return; }
