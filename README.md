@@ -569,9 +569,21 @@ Two things found while wiring it up that are worth keeping:
 
 ## The leasing special: three places, one offer
 
-`.promo-bar` sits above the sticky header on all seven pages: **"Up to 4 Weeks Free! Ask about
-our leasing specials"**, linking to `contact.html`. The whole bar is the link, not a few words of
-it &mdash; a concession is the reason someone calls, so the target should be large.
+`.promo-bar` sits above the sticky header on all seven pages: **"Ask about our leasing
+specials"**, linking to `contact.html`. The whole bar is the link, not a few words of it &mdash;
+a concession is the reason someone calls, so the target should be large.
+
+**The figure came out on 2026-12-07**, on the property's instruction: everything that used to
+read "Up to 4 Weeks Free" now reads "Ask about our leasing specials" &mdash; the bar, the card
+headline on `index.html` and `floor-plans.html`, and the pop-up. The trade is deliberate and it
+is not free: a number is a reason to call and an invitation to ask is not, so this converts less
+well. It buys room to vary the concession by home, by term and by applicant without the site
+having promised anything. Put a figure back the moment there is one that can be honoured for
+everyone who asks.
+
+The `white-space: nowrap` that held the old headline on one line is gone with it. It applied
+above 1020px, and the replacement is 30 characters, which would have run out of the card at
+exactly the widths the rule covered.
 
 It is above the header rather than inside it so that it scrolls away once read instead of eating
 height on every screen for the whole visit.
@@ -647,9 +659,11 @@ the three CSS blocks can stay. Also take the credited-back clause off the applic
 `apply.html`. A concession advertised after it has expired is worse than never having advertised
 one, because the first thing it costs is the prospect's trust on the call.
 
-**The wording carries its own qualifier.** "Up to" and "ask about our leasing specials" are doing
-the work that "on select homes, restrictions apply" usually does. Keep both halves if the terms
-vary by home or lease length.
+**The $45 application fee credit is still advertised as a figure**, on the card and in
+`apply.html`. It survived the removal of the four weeks because nobody asked for it to go, and
+because it is a fixed amount that does not vary the way a rent concession does. If the intent is
+that no concession amount appears anywhere, that line goes too &mdash; say so and it comes out
+of both places.
 
 ## The coordinates in the structured data
 

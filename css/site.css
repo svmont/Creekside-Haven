@@ -908,9 +908,10 @@ p + p { margin-top: .9rem; }
   color: var(--brass-2); text-decoration-color: currentColor;
 }
 .special-terms { font-size: .83rem; color: rgba(255, 255, 255, .6); margin-top: 1rem; }
-/* "Up to 4 Weeks Free" on one line wherever the card is side by side. Below
-   that the card stacks and the headline wraps like any other heading. */
-@media (min-width: 1021px) { .special-headline { white-space: nowrap; } }
+/* No nowrap here any more. It existed to hold "Up to 4 Weeks Free" on one
+   line; the headline that replaced it is 30 characters and would run out of
+   the card at the very width the rule applied to. It wraps, and text-wrap
+   balance evens the two lines rather than stranding a word. */
 @media (max-width: 1020px) {
   .special-card { flex-direction: column; text-align: center; }
   .special-note { margin-left: auto; margin-right: auto; }
