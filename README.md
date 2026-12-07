@@ -715,6 +715,27 @@ reader should say so. The icons are decorative and carry `aria-hidden`.
 could not do it &mdash; it borders in `currentColor`, which on the ivory background is near
 black.
 
+## The hero headline breaks on two lines without a <br>
+
+`--container` is 1200px with a 3rem gutter. The hero row is `.85fr 1fr`, giving the photograph
+about 52% of it, and `.hero h1` is capped at 2.95rem. Those three numbers exist together for one
+reason: **"starts in Montgomery." is the longer of the two lines, and it has to fit the copy
+column.** Make the column narrower or the type larger and the headline goes to three lines.
+
+There is no `<br>` in it. `text-wrap: balance` puts the break after "chapter" on its own, which
+means a phone wraps wherever it needs to instead of inheriting a desktop decision. Verified by
+walking the text node character by character and reporting where the line box changes:
+
+> `Your next chapter || starts in Montgomery.`
+
+Measured at 1600, 1440, 1360, 1280, 1200, 1100 and 1000: **two lines at every one.** Below 1000
+the layout has already stacked and the headline wraps naturally.
+
+**The pricing cards are whole-card links**, so the focus ring belongs to the card, not to the
+"View Floor Plan" text inside it: `:focus-visible` draws a 3px moss outline at 3px offset. The
+hover effect is the arrow sliding out (`gap` widening) and the underline darkening &mdash; no
+transform on the text itself, which would reflow it.
+
 ## The palette: lime, dark green, cream
 
 Taken from the roadside signage on 2026-12-07.

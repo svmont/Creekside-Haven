@@ -39,7 +39,7 @@
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   /* Layout */
-  --container: 1180px;
+  --container: 1200px;
   --radius-sm: 10px;
   --radius: 18px;
   --radius-lg: 30px;
@@ -52,8 +52,6 @@
      background, so the two meet with no visible seam. The gold and teal
      radial glows that used to sit on top of this are gone. */
   --grad-hero: linear-gradient(180deg, #012018 0%, #04291f 58%, #0a3f31 100%);
-  --grad-brass: linear-gradient(135deg, var(--brass-2) 0%, var(--brass) 100%);
-  --grad-moss: linear-gradient(135deg, var(--moss-2) 0%, var(--creek) 100%);
 }
 
 /* ------------------------------- Reset --------------------------------- */
@@ -89,7 +87,7 @@ h2 { font-size: clamp(1.85rem, 3.6vw, 2.7rem); }
 h3 { font-size: clamp(1.2rem, 2vw, 1.45rem); }
 p + p { margin-top: .9rem; }
 
-.container { width: min(100% - 2.5rem, var(--container)); margin-inline: auto; }
+.container { width: min(100% - 3rem, var(--container)); margin-inline: auto; }
 .center { text-align: center; }
 .muted { color: var(--muted); }
 .sr-only {
@@ -243,6 +241,10 @@ p + p { margin-top: .9rem; }
   transition: border-color .18s ease, transform .18s ease;
 }
 .plan-preview:hover { border-color: var(--forest); transform: translateY(-2px); }
+/* The whole card is the link, so the focus ring belongs to the card. */
+.plan-preview:focus-visible {
+  outline: 3px solid var(--moss); outline-offset: 3px; border-color: var(--forest);
+}
 .plan-preview h2 { font-size: clamp(1.3rem, 2vw, 1.6rem); color: var(--forest); }
 .preview-price {
   font-family: var(--font-body); font-weight: 700;
@@ -251,9 +253,12 @@ p + p { margin-top: .9rem; }
 .preview-price span { font-weight: 500; font-size: .55em; color: var(--muted); }
 .preview-size { color: var(--muted); margin-top: .1rem; }
 .preview-go {
-  display: inline-block; margin-top: 1rem;
-  font-weight: 600; font-size: .95rem; color: var(--moss);
+  display: inline-flex; align-items: center; gap: .4rem; margin-top: 1.1rem;
+  font-weight: 700; font-size: .98rem; color: var(--forest);
+  border-bottom: 2px solid rgba(47, 107, 79, .35); padding-bottom: .15rem;
+  transition: border-color .18s ease, gap .18s ease;
 }
+.plan-preview:hover .preview-go { gap: .65rem; border-bottom-color: var(--forest); }
 .plan-preview:hover .preview-go { color: var(--forest); }
 .preview-note { margin-top: 1rem; font-size: .88rem; color: var(--muted); }
 @media (max-width: 680px) { .preview-grid { grid-template-columns: 1fr; } }
@@ -262,7 +267,7 @@ p + p { margin-top: .9rem; }
 .hero-inner {
   /* The photograph takes about 57% of the row: the brief's 55-60%, and enough
      that it reads as the subject rather than an illustration beside the text. */
-  display: grid; grid-template-columns: .76fr 1fr; gap: clamp(1.8rem, 3.4vw, 3.4rem);
+  display: grid; grid-template-columns: .85fr 1fr; gap: clamp(1.8rem, 3.2vw, 3rem);
   align-items: center;
   padding: clamp(2.6rem, 4.8vw, 4.4rem) 0 clamp(3rem, 5vw, 4.6rem);
 }
@@ -273,7 +278,11 @@ p + p { margin-top: .9rem; }
    text-wrap: balance only matters at the narrow end, where a sentence has to
    wrap however it is sized: it evens the two lines instead of leaving one word
    alone. Browsers without it fall back to ordinary wrapping. */
-.hero h1 { color: #fff; font-size: clamp(2.05rem, 3.9vw, 3.15rem); text-wrap: balance; }
+/* Sized so "starts in Montgomery." -- the longer of the two lines -- fits the
+   copy column, which is what makes the headline read on two lines rather than
+   three. No <br>: text-wrap balance puts the break after "chapter" and lets a
+   phone wrap wherever it needs to. */
+.hero h1 { color: #fff; font-size: clamp(2.05rem, 3.5vw, 2.95rem); text-wrap: balance; }
 .hero p.lede { font-size: clamp(1.05rem, 1.5vw, 1.22rem); color: rgba(255,255,255,.86); max-width: 34rem; margin-top: 1.1rem; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: .5rem;
@@ -349,7 +358,7 @@ p + p { margin-top: .9rem; }
 
 .pillar-icon {
   width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center;
-  background: var(--grad-moss); color: #fff; margin-bottom: 1rem;
+  background: var(--forest); color: var(--lime); margin-bottom: 1rem;
 }
 .pillar-icon svg { width: 26px; height: 26px; }
 .card.brass .pillar-icon { background: var(--lime); color: var(--lime-ink); }
@@ -540,7 +549,7 @@ p + p { margin-top: .9rem; }
 .nb-strip {
   display: grid; grid-template-columns: repeat(3, 1fr);
   gap: 24px;
-  width: min(100% - 2.5rem, var(--container)); margin-inline: auto;
+  width: min(100% - 3rem, var(--container)); margin-inline: auto;
   /* The section above already ends on its own padding, so the top here is
      small on purpose: the two together were leaving a dead band. */
   padding-block: clamp(.4rem, 1vw, .9rem) clamp(2.6rem, 5vw, 4.2rem);
@@ -628,7 +637,7 @@ p + p { margin-top: .9rem; }
 .step::before {
   counter-increment: step; content: counter(step);
   position: absolute; left: 0; top: 0; width: 48px; height: 48px; border-radius: 14px;
-  background: var(--grad-moss); color: #fff; display: grid; place-items: center;
+  background: var(--forest); color: var(--lime); display: grid; place-items: center;
   font-family: var(--font-display); font-size: 1.35rem; font-weight: 600;
 }
 .step h3 { margin-bottom: .3rem; }
