@@ -180,7 +180,7 @@ Responsive search ad. Give it everything; Google tests combinations and keeps wh
 ```
 Montgomery TX Apartments
 1 & 2 Bedroom Apartments
-From $1,150 a Month
+From $1,100 a Month
 Washer & Dryer Included
 715-975 Sq Ft Floor Plans
 Montgomery ISD Schools
@@ -196,7 +196,7 @@ See the Floor Plans
 **Descriptions** (90 characters each)
 ```
 Spacious 1 & 2 bedroom homes in Montgomery ISD. Full-size washer and dryer in every home.
-715 and 975 sq ft plans from $1,150. Covered parking, fiber internet. Tour by appt.
+715 and 975 sq ft plans from $1,100. Covered parking, fiber internet. Tour by appt.
 Minutes from H-E-B, Kroger and downtown Montgomery. Near Conroe and The Woodlands.
 A 48-home community in eight two-story buildings. Schedule a tour to see it yourself.
 ```
