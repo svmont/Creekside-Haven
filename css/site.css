@@ -238,9 +238,13 @@ p + p { margin-top: .9rem; }
    it. The value is .section's own ramp less 20px at every width. */
 .section.plan-previews { padding-top: clamp(2.15rem, 6.5vw - 20px, 4.35rem); }
 .preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2vw, 1.6rem); }
+/* A column, not a block, so the action can be pushed to the bottom. The grid
+   already stretches both cards to the same height; margin-top:auto on the
+   action then lands both links on the same line even when one card's feature
+   line wraps and the other's does not. 6px to match the hero photograph. */
 .plan-preview {
-  display: block; text-decoration: none; color: inherit;
-  border: 1px solid var(--line); border-radius: var(--radius);
+  display: flex; flex-direction: column; text-decoration: none; color: inherit;
+  border: 1px solid var(--line); border-radius: 6px;
   background: var(--white); padding: clamp(1.4rem, 2.6vw, 2rem);
   transition: border-color .18s ease, transform .18s ease;
 }
@@ -256,8 +260,11 @@ p + p { margin-top: .9rem; }
 }
 .preview-price span { font-weight: 500; font-size: .55em; color: var(--muted); }
 .preview-size { color: var(--muted); margin-top: .1rem; }
+.preview-features { color: var(--muted); font-size: .94rem; margin-top: .55rem; text-wrap: pretty; }
 .preview-go {
-  display: inline-flex; align-items: center; gap: .4rem; margin-top: 1.1rem;
+  /* auto, not a fixed margin: this is what holds the two links level. */
+  display: inline-flex; align-items: center; gap: .4rem;
+  margin-top: auto; padding-top: 1.1rem; align-self: flex-start;
   font-weight: 700; font-size: .98rem; color: var(--forest);
   border-bottom: 2px solid rgba(47, 107, 79, .35); padding-bottom: .15rem;
   transition: border-color .18s ease, gap .18s ease;

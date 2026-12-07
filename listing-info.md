@@ -26,8 +26,12 @@ not on this sheet is not confirmed — leave those fields blank rather than gues
 | 1 Bedroom | 715 sq ft | from $1,100/mo | 1 bed, 1 bath |
 | 2 Bedroom | 975 sq ft | from $1,250/mo | 2 bed, 2 bath |
 
-**1 bedroom features:** separate dining room off the kitchen; 16-foot-deep bedroom with two
-closets; dedicated laundry room with a full-size washer and dryer; utility closet off the kitchen.
+**1 bedroom features:** separate dining room off the kitchen; 16-foot-deep bedroom with its own
+closet; dedicated laundry room with a full-size washer and dryer; utility closet off the kitchen.
+
+**The bedroom has one closet, not two.** Corrected 2026-12-07. The plan drawing shows a second
+closet, but it opens off the hallway, not the bedroom; do not let a listing form or a rewrite put
+them both in the bedroom again.
 
 **2 bedroom features:** split layout, primary suite on its own side; primary bedroom with private
 bath and its own closet; kitchen pantry; laundry room with a full-size washer and dryer; kitchen
@@ -99,7 +103,7 @@ home.
 > Montgomery ISD.
 >
 > 1 bedroom, 1 bath &mdash; 715 sq ft, from $1,100/mo. Separate dining room off the kitchen, a
-> 16-foot-deep bedroom with two closets, and its own laundry room.
+> 16-foot-deep bedroom with its own closet, and its own laundry room.
 >
 > 2 bedroom, 2 bath &mdash; 975 sq ft, from $1,250/mo. Split layout with the primary suite on its
 > own side, private bath, kitchen pantry, kitchen and dining open to the living room.

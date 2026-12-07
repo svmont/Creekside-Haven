@@ -848,6 +848,27 @@ Everything that disappears should be a rule you meant to retire. Cross-check the
 against the markup before believing a rule is dead: `.section-head` is on 16 elements and
 `.section.sand` on 10.
 
+## The pricing cards keep their actions level
+
+Each card is a `flex` column and `.preview-go` has `margin-top: auto`. The grid already stretches
+both cards to the same height; the auto margin is what puts both "View Floor Plan" links on the
+same line **even when one card's feature line wraps and the other's does not**, which is what
+happens at 320px. Give `.preview-go` a fixed top margin again and the links drift apart as soon
+as the two feature lines differ in height. Verified level at ten widths from 1600px to 320px.
+
+The corner is **6px**, matching the hero photograph, not `--radius`.
+
+## The one-bedroom has one closet, not two
+
+Corrected 2026-12-07 on the owner's instruction. It was stated in six places: the plan alt text
+and the feature list on both `index.html` and `floor-plans.html`, and twice in `listing-info.md`
+&mdash; once in the features list, once in the paste-as-is listing description, where a wrong
+figure travels to Apartments.com and Zillow.
+
+**The plan drawing does show two closets**, which is why the wrong line was easy to write. The
+second one opens off the hallway by the bathroom, not into the bedroom. The alt text now says so
+explicitly, so the next person reading the drawing does not "fix" it back.
+
 ## The FAQ accordion and the closing band
 
 **The FAQ** is rows on the section background, not cards: no white fill, no shadow, no rounding,
