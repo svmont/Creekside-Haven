@@ -715,6 +715,43 @@ reader should say so. The icons are decorative and carry `aria-hidden`.
 could not do it &mdash; it borders in `currentColor`, which on the ivory background is near
 black.
 
+## The palette: lime, dark green, cream
+
+Taken from the roadside signage on 2026-12-07.
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--lime` | `#c1f23c` | Accents **on dark surfaces only**, and as a filled chip or button |
+| `--lime-ink` | `#012c22` | Text on lime |
+| `--forest` | `#012c22` | Large dark surfaces, and heading text on cream |
+| `--forest-2` | `#0a3f31` | A band that has to sit beside `--forest` without merging into it |
+| `--cream` / `--sand` | `#fffdf9` / `#f6f1e7` | Large light surfaces |
+
+### The one rule that decides everything
+
+**Lime on cream is 1.29:1. Lime on dark green is 11.58:1.**
+
+So lime appears as *text* only on dark green, and on cream only as a **surface** &mdash; a button
+or a chip &mdash; with `--lime-ink` on top of it. There is no case where lime type sits on a
+light background, and the check that proves it is the contrast table above, not an opinion about
+how it looks.
+
+Where gold used to carry an accent on cream, the replacement is `--moss` (6.19:1), not lime: the
+checkmarks in the lifestyle list and the amenity lists, the step numbers in the journey, the
+dashed connector between its icons, the neighbourhood map icons.
+
+### What else moved
+
+- `.btn-primary` and the phone bar's tour button are flat lime with dark green text. Flat, not a
+  gradient: the brief rules out glow and neon treatments, and lime needs no help.
+- `.promo-bar` was a full-width gold band. A full-width lime band is exactly the "large neon
+  background" the brief rules out, so the bar is dark green and the **offer inside it** is the
+  lime part.
+- `.cta-band` was a teal gradient, which is neither dark green nor cream. It is `--forest-2`.
+- `.btn-moss` was the same teal gradient. It is solid `--forest`.
+- **Gold survives in exactly one place:** `.form-offline`, the form's failure notice, where amber
+  is the semantics and lime would read as success.
+
 ## The home page, in order
 
 1. **Hero** &mdash; headline, paragraph, the included line, two buttons.

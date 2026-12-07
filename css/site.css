@@ -7,13 +7,18 @@
 /* ------------------------------- Tokens -------------------------------- */
 :root {
   /* Brand palette — creekside / Piney Woods */
-  --forest: #16362b;
-  --forest-2: #1e4a3a;
+  --forest: #012c22;       /* signage dark green */
+  --forest-2: #0a3f31;     /* one step up, for bands that sit next to it */
+  --lime: #c1f23c;         /* signage lime: accents only, never on cream */
+  --lime-ink: #012c22;     /* text on lime */
   --moss: #2f6b4f;
   --moss-2: #3f8460;
   --sage: #8aa894;
   --creek: #2b7d92;
   --creek-2: #3f9bb0;
+  /* Gold is retired as an accent. It survives only as the warning colour on
+     .form-offline, where amber is the semantics and lime would read as a
+     success state. */
   --brass: #c08a3e;
   --brass-2: #dcab5f;
   --sand: #f6f1e7;
@@ -46,7 +51,7 @@
   /* One quiet green. It ends on --forest-2, which is also the fact strip's
      background, so the two meet with no visible seam. The gold and teal
      radial glows that used to sit on top of this are gone. */
-  --grad-hero: linear-gradient(180deg, #143022 0%, #1a4030 58%, #1e4a3a 100%);
+  --grad-hero: linear-gradient(180deg, #012018 0%, #04291f 58%, #0a3f31 100%);
   --grad-brass: linear-gradient(135deg, var(--brass-2) 0%, var(--brass) 100%);
   --grad-moss: linear-gradient(135deg, var(--moss-2) 0%, var(--creek) 100%);
 }
@@ -74,6 +79,10 @@ h1, h2, h3, h4 {
   line-height: 1.12;
   letter-spacing: -.015em;
   font-weight: 600;
+  /* Forest, not the near-black ink, for headings on the cream backgrounds.
+     Every dark surface overrides this to white: .hero h1, .section.forest
+     h2/h3, .cta-band h2 and .site-footer h4. */
+  color: var(--forest);
 }
 h1 { font-size: clamp(2.3rem, 5.4vw, 4rem); }
 h2 { font-size: clamp(1.85rem, 3.6vw, 2.7rem); }
@@ -109,8 +118,11 @@ p + p { margin-top: .9rem; }
 }
 .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .btn:active { transform: translateY(0); }
-.btn-primary { background: var(--grad-brass); color: #2a1c06; }
-.btn-moss { background: var(--grad-moss); color: #fff; }
+/* Flat lime, not a gradient: the brief rules out glow and neon treatments,
+   and lime is loud enough without one. */
+.btn-primary { background: var(--lime); color: var(--lime-ink); }
+.btn-primary:hover { background: #b2e526; }
+.btn-moss { background: var(--forest); color: #fff; }
 .btn-ghost { background: transparent; color: inherit; border-color: currentColor; box-shadow: none; }
 .btn-ghost:hover { background: rgba(255,255,255,.12); }
 .btn-light { background: #fff; color: var(--forest); }
@@ -131,11 +143,11 @@ p + p { margin-top: .9rem; }
 .promo-bar {
   display: flex; align-items: center; justify-content: center;
   flex-wrap: wrap; gap: .25rem .6rem;
-  background: var(--grad-brass); color: var(--ink);
+  background: var(--forest); color: #fff;
   padding: .62rem 1.25rem; text-align: center;
   font-size: .95rem; text-decoration: none;
 }
-.promo-bar strong { font-weight: 800; }
+.promo-bar strong { font-weight: 800; color: var(--lime); }
 .promo-bar span { font-weight: 500; }
 .promo-bar__go { transition: transform .2s ease; }
 .promo-bar:hover .promo-bar__go,
@@ -205,11 +217,54 @@ p + p { margin-top: .9rem; }
 }
 
 /* -------------------------------- Hero --------------------------------- */
+/* A quiet label, not a pill. The brief asked for fewer tiny uppercase chips
+   and less letter-spacing, so this keeps the position the .eyebrow had and
+   drops the border, the background and half the tracking. */
+.hero-label {
+  display: block; margin-bottom: .95rem;
+  font-size: .82rem; letter-spacing: .1em; text-transform: uppercase;
+  font-weight: 600; color: var(--lime);
+}
+/* Two lines, no box. */
+.hero-benefits { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: .6rem; }
+.hero-benefits li { display: flex; align-items: flex-start; gap: .62rem; font-size: 1.02rem; }
+.hero-benefits svg { width: 19px; height: 19px; flex: none; color: var(--lime); margin-top: .3rem; }
+.hero-art figcaption {
+  margin-top: .7rem; font-size: .8rem; color: rgba(255, 255, 255, .62); text-align: right;
+}
+
+/* ------------------------- Floor plan previews -------------------------- */
+.plan-previews { padding: clamp(2.4rem, 4vw, 3.4rem) 0 clamp(1.6rem, 2.6vw, 2.2rem); }
+.preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2vw, 1.6rem); }
+.plan-preview {
+  display: block; text-decoration: none; color: inherit;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--white); padding: clamp(1.4rem, 2.6vw, 2rem);
+  transition: border-color .18s ease, transform .18s ease;
+}
+.plan-preview:hover { border-color: var(--forest); transform: translateY(-2px); }
+.plan-preview h2 { font-size: clamp(1.3rem, 2vw, 1.6rem); color: var(--forest); }
+.preview-price {
+  font-family: var(--font-body); font-weight: 700;
+  font-size: clamp(1.5rem, 2.6vw, 2rem); color: var(--forest); margin-top: .5rem;
+}
+.preview-price span { font-weight: 500; font-size: .55em; color: var(--muted); }
+.preview-size { color: var(--muted); margin-top: .1rem; }
+.preview-go {
+  display: inline-block; margin-top: 1rem;
+  font-weight: 600; font-size: .95rem; color: var(--moss);
+}
+.plan-preview:hover .preview-go { color: var(--forest); }
+.preview-note { margin-top: 1rem; font-size: .88rem; color: var(--muted); }
+@media (max-width: 680px) { .preview-grid { grid-template-columns: 1fr; } }
+
 .hero { position: relative; background: var(--grad-hero); color: #fff; overflow: hidden; }
 .hero-inner {
-  display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(1.8rem, 3vw, 2.6rem);
+  /* The photograph takes about 57% of the row: the brief's 55-60%, and enough
+     that it reads as the subject rather than an illustration beside the text. */
+  display: grid; grid-template-columns: .76fr 1fr; gap: clamp(1.8rem, 3.4vw, 3.4rem);
   align-items: center;
-  padding: clamp(2.8rem, 5.6vw, 4.9rem) 0 clamp(3.2rem, 6vw, 5.2rem);
+  padding: clamp(2.6rem, 4.8vw, 4.4rem) 0 clamp(3rem, 5vw, 4.6rem);
 }
 /* Sized here rather than inheriting the global h1. The <br> puts each sentence
    on its own line; the job of the ceiling is to keep the longer of the two,
@@ -223,34 +278,34 @@ p + p { margin-top: .9rem; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: .5rem;
   font-size: .74rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 700;
-  color: var(--brass-2); background: rgba(220, 171, 95, .14);
-  border: 1px solid rgba(220, 171, 95, .38);
+  color: var(--lime); background: rgba(193, 242, 60, .12);
+  border: 1px solid rgba(193, 242, 60, .32);
   padding: .42rem .9rem; border-radius: 999px; margin-bottom: 1.1rem;
 }
 .eyebrow.dark { color: var(--moss); background: rgba(47, 107, 79, .09); border-color: rgba(47, 107, 79, .25); }
-/* The four things included in rent, set apart from the paragraph so the eye
-   can take them without reading. Same brass tint as .eyebrow above it, so it
-   reads as part of the hero rather than a banner dropped into it. */
-.hero-includes {
-  display: flex; align-items: center; gap: .62rem;
-  margin-top: 1.2rem; max-width: 34rem;
-  padding: .72rem 1rem;
-  background: rgba(220, 171, 95, .13);
-  border: 1px solid rgba(220, 171, 95, .32);
-  border-radius: var(--radius-sm);
-  color: #fff; font-weight: 600; font-size: .98rem; line-height: 1.42;
+.hero .btn-row { margin-top: 1.9rem; }
+/* The rounding and the shadow belong to the image, not the figure: the figure
+   also holds the staging disclosure, and clipping the figure cut it off. */
+.hero-art { margin: 0; }
+.hero-art img {
+  width: 100%; height: auto; display: block;
+  border-radius: var(--radius-lg); box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 255, 255, .14);
 }
-.hero-includes svg { width: 19px; height: 19px; flex: none; color: var(--brass-2); }
-.hero .btn-row { margin-top: 1.5rem; }
-.hero-art {
-  border-radius: var(--radius-lg); overflow: hidden;
-  box-shadow: var(--shadow-lg); border: 1px solid rgba(255,255,255,.16);
-  background: #0e2a21;
-}
-.hero-art svg, .hero-art img { width: 100%; height: auto; display: block; }
 @media (max-width: 900px) {
-  .hero-inner { grid-template-columns: 1fr; gap: 2.2rem; }
-  .hero-art { order: -1; }
+  /* The brief's stacking order is headline, photo, benefits, buttons. That
+     needs the photograph to land in the middle of the copy block, so
+     .hero-copy becomes display:contents and its children are ordered
+     alongside the figure as siblings. */
+  .hero-inner { display: flex; flex-direction: column; gap: 1.6rem; }
+  .hero-copy { display: contents; }
+  .hero-label   { order: 1; margin-bottom: 0; }
+  .hero-inner h1 { order: 2; }
+  .hero .lede   { order: 3; margin-top: 0; }
+  .hero-art     { order: 4; }
+  .hero-benefits { order: 5; margin-top: 0; }
+  .hero .btn-row { order: 6; margin-top: 0; }
+  .hero-art figcaption { text-align: left; }
 }
 /* Narrower than this, the 2.2rem floor above is wider than the column and the
    headline's second line breaks; track the viewport instead of holding it. */
@@ -262,65 +317,6 @@ p + p { margin-top: .9rem; }
 /* The strip rides up over the hero, and the transform does not shrink the
    section, so the matching negative margin takes back the band of dead green
    it would otherwise leave underneath. */
-.facts { background: var(--forest-2); color: #fff; margin-bottom: -38px; }
-.facts-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr);
-  gap: 1px; background: rgba(255,255,255,.14);
-  border: 1px solid rgba(255,255,255,.12);
-  border-radius: var(--radius); overflow: hidden;
-  transform: translateY(-38px); box-shadow: var(--shadow);
-}
-.fact { background: var(--forest-2); padding: 1.35rem 1.25rem; display: grid; align-content: start; }
-.fact dt { font-size: .72rem; letter-spacing: .15em; text-transform: uppercase; color: var(--brass-2); font-weight: 700; }
-/* "Washer & dryer included" is the longest of the four values; the ceiling is
-   what keeps it on one line so the row does not end up one line taller than
-   the other three. */
-.fact dd { font-family: var(--font-display); font-size: clamp(1.02rem, 1.02vw + .18rem, 1.2rem); margin-top: .34rem; }
-.facts.flat { margin-bottom: 0; }
-.facts.flat .facts-grid { transform: none; }
-/* The strip already supplies the separation; the section below it does not
-   need a full helping of its own on top. That section is now the offer. */
-/* Deliberately tight. The fact strip already separates the hero from what
-   follows, and the offer is the thing worth seeing without scrolling. */
-.specials { padding-top: clamp(1.5rem, 2.4vw, 2.2rem); }
-/* The announcement bar links here, and the header is sticky: without this the
-   anchor lands with the top of the card underneath it. Generous enough for the
-   taller two-line header a phone gets. */
-#specials { scroll-margin-top: 92px; }
-/* These step down earlier than they used to. "Washer & dryer included" is a
-   good deal longer than the "Now leasing" it replaced, and a column under
-   roughly 224px wraps it onto a second line while the other three stay on one,
-   which leaves the row visibly lopsided. Measured, not guessed. */
-@media (max-width: 1000px) { .facts-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 540px) { .facts-grid { grid-template-columns: 1fr; } }
-
-/* ------------------------------ Sections -------------------------------- */
-.section { padding: clamp(3.4rem, 6.5vw, 5.6rem) 0; }
-.section.tight { padding: clamp(2.4rem, 4vw, 3.4rem) 0; }
-.section.sand { background: var(--sand); }
-.section.forest { background: var(--forest); color: #fff; }
-.section.forest h2, .section.forest h3 { color: #fff; }
-.section.forest .muted { color: rgba(255,255,255,.72); }
-.section-head { max-width: 46rem; margin-bottom: 2.4rem; }
-.section-head.center { margin-inline: auto; }
-.section-head p { color: var(--muted); margin-top: .85rem; font-size: 1.06rem; }
-.section.forest .section-head p { color: rgba(255,255,255,.76); }
-
-/* "Why Creekside Haven": the heading and its paragraph sit beside a photo,
-   with the three benefit cards in a row underneath. The photo carries the
-   hero's larger radius so the two read as the same family. */
-/* Paragraph and photograph, side by side. It no longer heads a section of
-   cards, so it carries no bottom margin of its own. */
-.intro-split {
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: clamp(1.8rem, 3.4vw, 3.2rem); align-items: center;
-}
-.intro-split .section-head { max-width: none; margin-bottom: 0; }
-.intro-figure { margin: 0; }
-.intro-figure img {
-  width: 100%; height: auto; display: block;
-  border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
-}
 .intro-figure figcaption { margin-top: .75rem; font-size: .84rem; }
 @media (max-width: 900px) {
   .intro-split { grid-template-columns: 1fr; gap: clamp(1.4rem, 3vw, 2rem); }
@@ -356,7 +352,7 @@ p + p { margin-top: .9rem; }
   background: var(--grad-moss); color: #fff; margin-bottom: 1rem;
 }
 .pillar-icon svg { width: 26px; height: 26px; }
-.card.brass .pillar-icon { background: var(--grad-brass); color: #2a1c06; }
+.card.brass .pillar-icon { background: var(--lime); color: var(--lime-ink); }
 
 /* ----------------------------- Floor plans ------------------------------ */
 .filter-bar { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
@@ -398,8 +394,8 @@ p + p { margin-top: .9rem; }
   list-style: none; display: flex; gap: .65rem; align-items: flex-start;
   padding: .45rem 0; font-size: 1rem;
 }
-.amenity-list li svg { width: 20px; height: 20px; flex: none; margin-top: .25rem; color: var(--brass); }
-.section.forest .amenity-list li svg { color: var(--brass-2); }
+.amenity-list li svg { width: 20px; height: 20px; flex: none; margin-top: .25rem; color: var(--moss); }
+.section.forest .amenity-list li svg { color: var(--lime); }
 @media (max-width: 860px) { .amenity-list { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .amenity-list { grid-template-columns: 1fr; } }
 
@@ -591,7 +587,7 @@ p + p { margin-top: .9rem; }
 .nb-isd p { margin: 0; color: var(--muted); max-width: 48ch; }
 .nb-isd__link { border-left: 1px solid rgba(47, 107, 79, .22); padding-left: clamp(1.3rem, 3vw, 2.6rem); }
 .nb-isd__link a {
-  display: inline-block; padding-bottom: .5rem; border-bottom: 2px solid var(--brass);
+  display: inline-block; padding-bottom: .5rem; border-bottom: 2px solid var(--moss);
   color: var(--moss); font-size: .8rem; font-weight: 700; letter-spacing: .13em;
   text-transform: uppercase; text-decoration: none;
 }
@@ -654,19 +650,19 @@ p + p { margin-top: .9rem; }
 .journey::before {
   content: ""; position: absolute; z-index: 0;
   top: 54px; left: 16.667%; right: 16.667%;
-  border-top: 2px dashed rgba(192, 138, 62, .55);
+  border-top: 2px dashed rgba(47, 107, 79, .4);
 }
 .journey-step { position: relative; z-index: 1; text-align: center; }
 .journey-icon {
   display: grid; place-items: center; margin: 0 auto;
   width: 108px; height: 108px; border-radius: 50%;
-  background: var(--forest); color: var(--brass-2);
+  background: var(--forest); color: var(--lime);
 }
 .journey-icon svg { width: 44px; height: 44px; }
 .journey-num {
   display: block; margin-top: 1.15rem;
   font-size: .72rem; letter-spacing: .19em; text-transform: uppercase;
-  font-weight: 700; color: var(--brass);
+  font-weight: 700; color: var(--moss);
 }
 .journey-body h3 { margin-top: .5rem; font-size: 1.22rem; color: var(--forest); }
 .journey-body p { margin-top: .5rem; color: var(--muted); max-width: 20rem; margin-inline: auto; }
@@ -684,7 +680,7 @@ p + p { margin-top: .9rem; }
   .journey-icon svg { width: 29px; height: 29px; }
   .journey-step:not(:last-child)::after {
     content: ""; position: absolute; left: 33px; top: 76px; bottom: -1.9rem;
-    border-left: 2px dashed rgba(192, 138, 62, .55);
+    border-left: 2px dashed rgba(47, 107, 79, .4);
   }
   .journey-num { margin-top: .15rem; }
   .journey-body p { margin-inline: 0; max-width: none; }
@@ -794,7 +790,7 @@ p + p { margin-top: .9rem; }
 .connect-list li:last-child { border-bottom: 1px solid var(--line); }
 .connect-ico {
   flex: none; width: 38px; height: 38px; display: grid; place-items: center;
-  border: 1px solid rgba(192, 138, 62, .45); border-radius: 50%; color: var(--brass);
+  border: 1px solid rgba(47, 107, 79, .35); border-radius: 50%; color: var(--moss);
 }
 .connect-ico svg { width: 18px; height: 18px; }
 .connect-body { display: grid; gap: .15rem; }
@@ -880,22 +876,22 @@ p + p { margin-top: .9rem; }
 .nb-map__list a:hover { background: var(--sand); padding-left: .6rem; }
 .nb-map__ico {
   flex: none; width: 34px; height: 34px; display: grid; place-items: center;
-  border: 1px solid rgba(192, 138, 62, .45); border-radius: 50%; color: var(--brass);
+  border: 1px solid rgba(47, 107, 79, .35); border-radius: 50%; color: var(--moss);
 }
 .nb-map__ico svg { width: 17px; height: 17px; }
 .nb-map__body { display: grid; gap: .1rem; min-width: 0; }
 .nb-map__name { font-weight: 600; font-size: .98rem; line-height: 1.25; }
 .nb-map__kind { color: var(--muted); font-size: .84rem; }
-.nb-map__go { margin-left: auto; color: var(--brass); font-size: 1.05rem; flex: none; }
+.nb-map__go { margin-left: auto; color: var(--moss); font-size: 1.05rem; flex: none; }
 
 /* The property is the anchor of the map, so it reads as the anchor of the list. */
 .nb-map__list .is-home a { background: var(--forest); color: #fff; padding-inline: .9rem; }
 .nb-map__list .is-home a:hover { background: var(--forest-2); }
 .nb-map__list .is-home .nb-map__ico {
-  border-color: rgba(220, 171, 95, .55); color: var(--brass-2);
+  border-color: rgba(193, 242, 60, .5); color: var(--lime);
 }
 .nb-map__list .is-home .nb-map__kind { color: rgba(255,255,255,.72); }
-.nb-map__list .is-home .nb-map__go { color: var(--brass-2); }
+.nb-map__list .is-home .nb-map__go { color: var(--lime); }
 .nb-map__list .is-home + li { border-top: 0; }
 
 /* The site plan is a wide drawing in a white card: let it fill the card and
@@ -919,14 +915,14 @@ p + p { margin-top: .9rem; }
 
 /* ------------------------------ Quote card ------------------------------ */
 .quote-card {
-  background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--brass);
+  background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--moss);
   border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow-sm);
 }
 .quote-card p { font-family: var(--font-display); font-size: 1.1rem; line-height: 1.5; }
 .quote-card footer { margin-top: .9rem; font-size: .9rem; color: var(--muted); font-weight: 600; }
 
 /* ------------------------------- CTA band -------------------------------- */
-.cta-band { background: var(--grad-moss); color: #fff; }
+.cta-band { background: var(--forest-2); color: #fff; }
 .cta-band .container {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: 1.5rem; padding: clamp(2.2rem, 4vw, 3.2rem) 1.25rem;
@@ -935,62 +931,89 @@ p + p { margin-top: .9rem; }
 .cta-band p { color: rgba(255,255,255,.85); margin-top: .5rem; max-width: 34rem; }
 
 /* ---------------------------- Move-in special ---------------------------- */
-/* Temporary, like .promo-bar above. When the concession ends, delete this
-   block, the .promo-bar block, and their markup on every page. The card is
-   deliberately the one piece of the site that shouts: the seal, the brass
-   numeral and the hero gradient are lifted from the printed flyer so a
-   prospect who saw that recognises this page as the same offer. */
-.specials { background: var(--sand); }
-.special-card {
-  background: var(--grad-hero); color: #fff; text-align: center;
-  border: 1px solid rgba(220, 171, 95, .5);
-  border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
-  padding: clamp(2rem, 3.6vw, 3.1rem) clamp(1.5rem, 3.4vw, 3rem);
+/* Temporary, like .promo-bar above. When the concession ends, delete the
+   is-promo nodes from the markup on both pages. */
+/* Anchor targets, all of them under a sticky header: the announcement bar
+   points at #specials, and the two plan previews on the home page point at the
+   plan cards. Without this the anchor lands with the target under the header.
+   Generous enough for the two-line header a phone gets. */
+#specials, #one-bedroom, #two-bedroom { scroll-margin-top: 112px; }
+
+/* ---------------------------- Leasing special --------------------------- */
+/* Cream and compact, deliberately unlike the hero: the dark card it replaced
+   competed with the hero for the same attention and won neither. */
+.specials { background: var(--sand); padding: clamp(2.6rem, 4.4vw, 3.8rem) 0; }
+.special-inner { max-width: 48rem; margin: 0 auto; text-align: center; }
+/* Lime as a filled chip, not as text: lime on cream is 1.29:1 and unreadable,
+   while dark green on lime is 11.58:1. This is the one place the signage
+   colour appears on a cream background, and it appears as a surface. */
+.special-label {
+  display: inline-block; margin-bottom: .9rem;
+  padding: .32rem .8rem; border-radius: 999px;
+  background: var(--lime); color: var(--lime-ink);
+  font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700;
 }
-.special-headline {
-  font-family: var(--font-display); font-weight: 700; line-height: 1.04;
-  font-size: clamp(1.95rem, 4.1vw, 2.9rem); color: var(--brass-2);
-  text-wrap: balance;
+.special-headline { font-size: clamp(1.7rem, 3.2vw, 2.3rem); color: var(--forest); }
+.special-offer {
+  font-family: var(--font-display); font-weight: 700; line-height: 1.05;
+  font-size: clamp(2rem, 4.4vw, 3rem); color: var(--forest); margin-top: .7rem;
 }
-/* Three reasons of equal weight, so none reads as the footnote of another.
-   auto-fit rather than repeat(3): when the rent concession is deleted the two
-   survivors widen to fill the row instead of leaving a dead third column. */
-.special-list {
-  list-style: none; margin: clamp(1.7rem, 3vw, 2.5rem) 0 0; padding: 0;
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: clamp(1.6rem, 3vw, 2.4rem);
-}
-.special-item { display: flex; flex-direction: column; align-items: center; }
-/* Line icons, not filled: at this size a solid shape would out-shout the
-   heading it belongs to. */
-.special-icon { color: var(--brass-2); line-height: 0; }
-.special-icon svg { width: 30px; height: 30px; }
-.special-item strong {
-  display: block; margin-top: .85rem;
-  font-family: var(--font-display); font-weight: 700;
-  color: #fff; font-size: clamp(1.18rem, 1.6vw, 1.42rem); line-height: 1.2;
-}
-.special-sub {
-  display: block; margin-top: .5rem; max-width: 20rem;
-  color: rgba(255, 255, 255, .8); font-size: .93rem; line-height: 1.5;
-}
-.special-actions {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
-  gap: 1rem 1.6rem; margin-top: clamp(1.8rem, 3.2vw, 2.5rem);
-}
-.special-call {
-  color: #fff; font-weight: 600; font-size: 1rem;
-  text-decoration: underline; text-decoration-color: rgba(220, 171, 95, .55);
-  text-underline-offset: 4px;
-}
-.special-call:hover, .special-call:focus-visible {
-  color: var(--brass-2); text-decoration-color: currentColor;
-}
-/* Quieter than the offer and still legible on the gradient: this is the part
-   that stops "up to 4 weeks" being read as "four weeks for everybody". */
+.special-sub { color: var(--ink-soft); margin-top: .7rem; }
+.special-extra { color: var(--ink-soft); margin-top: .45rem; }
+.special-inner .btn { margin-top: 1.5rem; }
 .special-terms {
-  font-size: .8rem; line-height: 1.55; margin: 1.3rem auto 0;
-  color: rgba(255, 255, 255, .58); max-width: 54rem;
+  font-size: .82rem; line-height: 1.55; margin: 1.2rem auto 0;
+  color: var(--ink-soft); max-width: 42rem; opacity: .85;
+}
+
+/* ------------------------------ Lifestyle ------------------------------- */
+.lifestyle-inner {
+  display: grid; grid-template-columns: 1.05fr .95fr;
+  gap: clamp(1.8rem, 3.6vw, 3.4rem); align-items: center;
+}
+.lifestyle-figure { margin: 0; }
+.lifestyle-figure img {
+  width: 100%; height: auto; display: block;
+  border-radius: var(--radius-lg); box-shadow: var(--shadow);
+}
+.lifestyle-copy h2 { color: var(--forest); }
+.lifestyle-copy p { margin-top: 1rem; color: var(--ink-soft); }
+.lifestyle-list {
+  list-style: none; margin: 1.6rem 0 0; padding: 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: .8rem 1.4rem;
+}
+.lifestyle-list li { display: flex; align-items: flex-start; gap: .6rem; }
+.lifestyle-list svg { width: 18px; height: 18px; flex: none; color: var(--moss); margin-top: .34rem; }
+@media (max-width: 900px) {
+  .lifestyle-inner { grid-template-columns: 1fr; }
+  .lifestyle-figure { order: -1; }
+}
+@media (max-width: 520px) { .lifestyle-list { grid-template-columns: 1fr; } }
+
+/* -------------------------- Phone action bar ---------------------------- */
+/* Hidden above 760px. Below it, <body> gains matching padding so the bar
+   never sits on top of the last section. */
+.mobile-cta { display: none; }
+@media (max-width: 760px) {
+  .mobile-cta {
+    display: grid; grid-template-columns: auto 1fr; gap: .6rem; align-items: center;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+    padding: .55rem .8rem calc(.55rem + env(safe-area-inset-bottom, 0px));
+    background: rgba(255, 253, 249, .97); border-top: 1px solid var(--line);
+    backdrop-filter: blur(10px);
+  }
+  .mobile-cta__call {
+    display: inline-flex; align-items: center; gap: .45rem;
+    padding: .78rem 1.1rem; border-radius: 999px;
+    border: 1px solid var(--forest); color: var(--forest);
+    font-weight: 600; text-decoration: none;
+  }
+  .mobile-cta__call svg { width: 18px; height: 18px; }
+  .mobile-cta__tour {
+    display: block; text-align: center; padding: .82rem 1rem; border-radius: 999px;
+    background: var(--lime); color: var(--lime-ink); font-weight: 700; text-decoration: none;
+  }
+  body { padding-bottom: 74px; }
 }
 
 /* --------------------------- Welcome offer ------------------------------ */
@@ -1028,7 +1051,7 @@ p + p { margin-top: .9rem; }
 .welcome-close svg { width: 17px; height: 17px; }
 .welcome-kicker {
   display: block; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase;
-  font-weight: 700; color: var(--brass);
+  font-weight: 700; color: var(--moss);
 }
 .welcome-title {
   font-family: var(--font-display); color: var(--forest); font-weight: 600;
@@ -1057,7 +1080,7 @@ p + p { margin-top: .9rem; }
 .site-footer a:hover { color: #fff; text-decoration: underline; }
 .site-footer ul { list-style: none; padding: 0; display: grid; gap: .5rem; font-size: .96rem; }
 .footer-brand .brand-name { color: #fff; }
-.footer-brand .brand-sub { color: var(--brass-2); }
+.footer-brand .brand-sub { color: var(--lime); }
 .footer-brand p { font-size: .95rem; margin-top: .9rem; max-width: 24rem; }
 .footer-bottom {
   border-top: 1px solid rgba(255,255,255,.14); margin-top: 2.4rem; padding-top: 1.4rem;
