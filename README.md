@@ -786,8 +786,13 @@ before shipping a change to `js/site.js`.
   still works, so the slideshow is not taken away, only its autoplay.
 - `aria-live` on the slide list is `off` while rotating and `polite` once stopped, so a screen
   reader is not interrupted every 7 seconds but does hear a slide the visitor chose.
-- The virtual-staging disclosure shows for staged slides only (`data-staged`), hidden with
-  **`visibility`, never `display`** &mdash; the exterior slide must not shorten the figure.
+- The virtual-staging disclosure reads **"Virtually staged. Apartments are rented unfurnished."**
+  It shows for staged slides only (`data-staged`), hidden with **`visibility`, never `display`**
+  &mdash; the exterior slide must not shorten the figure. At 12.8px it is 6.63:1 on the green.
+  Keep it to one line down to 390px: the shorter wording is what reserves 21px there instead of
+  42, and the reserved strip is dead space on the opening slide, which is not a staged one.
+  The gallery notes on `index.html` and `gallery.html` are a different component and still carry
+  the longer sentence, because they also cover layouts, finishes and features varying by home.
 - Tap targets: the dots are 9&ndash;11px marks with a **24px hit area** (`.slide-dot::after`), and
   the 1rem gap keeps neighbouring targets from touching. Change that gap and the targets overlap.
 
