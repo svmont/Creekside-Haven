@@ -1156,28 +1156,35 @@ p + p { margin-top: .9rem; }
 }
 
 /* ------------------------------ Lifestyle ------------------------------- */
+/* A flat 2.75rem rather than a clamp: the clamp read 54px at 1360 and fell to
+   32px at 900, and the column gap is wanted at 44px across the whole
+   two-column range, not just at its widest. */
 .lifestyle-inner {
   display: grid; grid-template-columns: 1.05fr .95fr;
-  gap: clamp(1.8rem, 3.6vw, 3.4rem); align-items: center;
+  gap: 2.75rem; align-items: center;
 }
 .lifestyle-figure { margin: 0; }
+/* 6px and no shadow, the hero photograph's treatment: a photograph, not a card. */
 .lifestyle-figure img {
   width: 100%; height: auto; display: block;
-  border-radius: var(--radius-lg); box-shadow: var(--shadow);
+  border-radius: 6px;
 }
 .lifestyle-copy h2 { color: var(--forest); }
 .lifestyle-copy p { margin-top: 1rem; color: var(--ink-soft); }
+/* One column at every width. Two columns put "Montgomery ISD" beside a line
+   that wraps, so no two ticks lined up and the rows had no common baseline. */
 .lifestyle-list {
-  list-style: none; margin: 1.6rem 0 0; padding: 0;
-  display: grid; grid-template-columns: 1fr 1fr; gap: .8rem 1.4rem;
+  list-style: none; margin: 1.25rem 0 0; padding: 0;
+  display: grid; grid-template-columns: 1fr; gap: .7rem;
 }
 .lifestyle-list li { display: flex; align-items: flex-start; gap: .6rem; }
+/* flex: none plus a fixed width is what keeps every tick on one vertical line
+   and every label starting at the same x, whether or not its line wraps. */
 .lifestyle-list svg { width: 18px; height: 18px; flex: none; color: var(--moss); margin-top: .34rem; }
 @media (max-width: 900px) {
-  .lifestyle-inner { grid-template-columns: 1fr; }
+  .lifestyle-inner { grid-template-columns: 1fr; gap: 1.5rem; }
   .lifestyle-figure { order: -1; }
 }
-@media (max-width: 520px) { .lifestyle-list { grid-template-columns: 1fr; } }
 
 /* -------------------------- Phone action bar ---------------------------- */
 /* Hidden above 760px. Below it, <body> gains matching padding so the bar
