@@ -129,16 +129,16 @@ home.
 >
 > Equal Housing Opportunity.
 
-### What changed from the listing that is live now
+### Check these against the listing before assuming anything
 
-The live boost still carries the old one-bedroom price and an unqualified four-weeks-free claim.
-Both have to go:
+**Nobody has read the live Marketplace listing into this repository**, so what it currently says
+is unknown. These are the three things to check against it, not three things known to be wrong:
 
-| Live now | Replace with | Why |
+| Check | Should read | Why |
 | --- | --- | --- |
-| $1,150 one-bedroom | $1,100 | The price was changed on the website; a listing above it loses the lead at the tour |
-| "4 Weeks FREE Rent" | "up to 4 weeks free rent &mdash; varies by apartment and lease term" | The concession is not available on every home or every term |
-| (no deposit messaging) | the flexible-deposit paragraph | It is not part of the temporary rent special and stays after the special ends |
+| One-bedroom price | $1,100 | It was $1,150 on the website until 2026-12-07 and was lowered; a listing above the site price loses the lead at the tour |
+| The concession | "up to 4 weeks free rent &mdash; varies by apartment and lease term" | An unqualified "4 Weeks FREE" promises every home and every term, which the property cannot honour |
+| Deposit alternatives | the flexible-deposit paragraph | It is not part of the temporary rent special and stays after the special ends |
 
 ### Messenger replies
 
