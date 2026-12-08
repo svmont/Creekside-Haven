@@ -19,7 +19,7 @@ not on this sheet is not confirmed — leave those fields blank rather than gues
 | School district | Montgomery ISD |
 | Ownership | Changed hands 14 October 2026 |
 
-**The buildings are three storeys, not two.** Corrected 2026-12-08 on the owner's
+**The buildings are three stories, not two.** Corrected 2026-12-08 on the owner's
 confirmation. It had been recorded as two in twelve places across the site, this sheet, the ads
 file and the README, including both paste-as-is listing descriptions. If a listing form asks for
 stories, the answer is 3.
