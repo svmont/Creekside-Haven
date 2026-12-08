@@ -1140,14 +1140,16 @@ p + p { margin-top: .9rem; }
   background: var(--lime); color: var(--lime-ink);
   font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700;
 }
-.special-headline { font-size: clamp(1.7rem, 3.2vw, 2.3rem); color: var(--forest); }
-.special-offer {
+/* The offer is the headline now, so the headline carries what .special-offer
+   used to: display face, 3rem, tight leading. .special-offer is retired. */
+.special-headline {
   font-family: var(--font-display); font-weight: 700; line-height: 1.05;
-  font-size: clamp(2rem, 4.4vw, 3rem); color: var(--forest); margin-top: .7rem;
+  font-size: clamp(2rem, 4.4vw, 3rem); color: var(--forest);
 }
 .special-sub { color: var(--ink-soft); margin-top: .7rem; }
 .special-extra { color: var(--ink-soft); margin-top: .45rem; }
-.special-inner .btn { margin-top: 1.5rem; }
+/* 6px, the hero's tour button, not the 999px pill of the base .btn. */
+.special-inner .btn { margin-top: 1.5rem; border-radius: 6px; }
 .special-terms {
   font-size: .82rem; line-height: 1.55; margin: 1.2rem auto 0;
   color: var(--ink-soft); max-width: 42rem; opacity: .85;

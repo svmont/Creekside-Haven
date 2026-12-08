@@ -121,19 +121,22 @@
     <section class="section specials" id="specials">
       <div class="container">
         <div class="special-inner">
-          <span class="special-label">Leasing Special</span>
-          <h2 class="special-headline">A little extra to welcome you home.</h2>
-          <!-- TEMPORARY. Every is-promo node belongs to the rent concession and
-               comes out together when it ends. -->
-          <p class="special-offer is-promo">Up to 4 Weeks Free</p>
-          <p class="special-sub is-promo">Specials vary by apartment and lease term. Contact our
-            leasing team for details.</p>
-          <p class="special-extra">Qualified renters may also skip the traditional $750 upfront
-            security deposit.</p>
-          <a class="btn btn-primary btn-lg" href="contact.html">Find My New Home</a>
-          <p class="special-terms"><span class="is-promo">Leasing specials vary by apartment,
-            availability and lease term.</span> Security deposit alternatives are subject to
-            eligibility, fees and program terms.</p>
+          <!-- TEMPORARY. Every is-promo node is the rent concession and leaves
+               together when it ends. NOTE the <h2> is now one of them, because
+               the offer is the headline: deleting them is not enough on its own.
+               Put a permanent heading in its place, e.g.
+                 <span class="special-label">Deposit Options</span>
+                 <h2 class="special-headline">Move in without the deposit.</h2>
+               or the section is left with no heading at all. The deposit line,
+               the button and .special-terms are permanent and must survive. -->
+          <span class="special-label is-promo">Current Leasing Special</span>
+          <h2 class="special-headline is-promo">Up to 4 Weeks Free</h2>
+          <p class="special-sub is-promo">Available on select apartments and lease terms.</p>
+          <p class="special-extra">Security deposit alternatives available for qualified
+            renters.</p>
+          <a class="btn btn-primary btn-lg" href="contact.html">Schedule a Tour</a>
+          <p class="special-terms">Security deposit alternatives are subject to eligibility, fees
+            and program terms.</p>
         </div>
       </div>
     </section>

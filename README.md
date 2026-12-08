@@ -594,16 +594,17 @@ The rent concession **is not the same for every apartment or every lease term**,
 imply it is. That is why the figure never appears without its qualifier beside it, and why the
 first sentence of the disclaimer exists.
 
-Everything belonging to that concession carries **`class="is-promo"`**: the first `.special-item`
-and the first sentence of `.special-terms`. **When the rent promotion ends, delete every
-`is-promo` node in the card and nothing else.** What remains &mdash; the deposit alternative and
-the included utilities &mdash; is permanent and must survive it.
+Everything belonging to that concession carries **`class="is-promo"`**: `.special-label`,
+`.special-headline` and `.special-sub`. What remains &mdash; `.special-extra`, the button and
+`.special-terms` &mdash; is permanent and must survive it.
 
-That deletion is tested, not assumed: removing the `is-promo` nodes leaves two items, a
-disclaimer that correctly begins "Security deposit alternatives&hellip;", and a card that still
-looks deliberate. `.special-list` uses `repeat(auto-fit, minmax(15rem, 1fr))` rather than
-`repeat(3, 1fr)` precisely so the two survivors widen to fill the row instead of leaving a dead
-third column.
+**Deleting them is no longer sufficient on its own.** Since the offer became the headline, the
+`<h2>` is itself an `is-promo` node, so a plain deletion leaves the section with no heading at
+all. Whoever retires the promotion must put a permanent heading in its place; the markup carries
+the suggested replacement in a comment right above the block, so it is a copy and paste rather
+than a decision. Verified by removing every `is-promo` node and reading what is left: the deposit
+line, the tour button and a disclaimer that correctly begins "Security deposit
+alternatives&hellip;" &mdash; correct, and headless until the replacement goes in.
 
 **The deposit alternative is a programme, not a discount.** Say "may be able to", never "no
 deposit", and keep "subject to eligibility, fees and program terms" wherever it appears. It is
@@ -686,8 +687,10 @@ Before adding one for a non-form purpose, check what it does to `form_submit`.
 
 ### When the rent promotion ends
 
-Delete every `is-promo` node in the card on both pages, and decide separately about the bar and
-the pop-up, which are wholly tied to the concession and should come out with it. The CSS can
+Delete every `is-promo` node in the card on both pages **and add a permanent heading back**
+(the comment above the block has the replacement), then decide separately about the bar and
+the pop-up, which are wholly tied to the concession and should come out with it. The bar is not
+an `is-promo` node and will not disappear with them &mdash; it is removed by name. The CSS can
 stay. A concession advertised after it has expired is worse than never having advertised one,
 because the first thing it costs is the prospect's trust on the call.
 
