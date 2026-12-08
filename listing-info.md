@@ -15,9 +15,14 @@ not on this sheet is not confirmed — leave those fields blank rather than gues
 | Email | Thpmservice@gmail.com |
 | Website | https://creeksidehavenapts.com |
 | Total units | 48 |
-| Buildings | 8, two-story |
+| Buildings | 8, three-story |  *(corrected 2026-12-08 &mdash; see note below)*
 | School district | Montgomery ISD |
 | Ownership | Changed hands 14 October 2026 |
+
+**The buildings are three storeys, not two.** Corrected 2026-12-08 on the owner's
+confirmation. It had been recorded as two in twelve places across the site, this sheet, the ads
+file and the README, including both paste-as-is listing descriptions. If a listing form asks for
+stories, the answer is 3.
 
 ## Floor plans
 
@@ -76,7 +81,7 @@ included; leave electricity to the resident.
 > zoned to Montgomery ISD. One-bedrooms are 715 square feet with a separate dining room;
 > two-bedrooms are 975 square feet with a split-bedroom layout and a private primary suite.
 > Every home includes a dedicated laundry room with a full-size washer and dryer — not a stacked
-> unit in a hallway closet. The community has 48 homes across eight two-story buildings, with
+> unit in a hallway closet. The community has 48 homes across eight three-story buildings, with
 > covered parking and perimeter fencing. Fiber internet, water, trash and pest control are
 > included in the rent. Minutes from H-E-B, Kroger Marketplace and historic
 > downtown Montgomery, with easy access to Conroe and The Woodlands.
@@ -110,7 +115,7 @@ home.
 >
 > Every home has a dedicated laundry room with a full-size washer and dryer &mdash; not a stacked
 > unit in a hallway closet. Covered parking is available. The community is 48 homes across eight
-> two-story buildings with perimeter fencing.
+> three-story buildings with perimeter fencing.
 >
 > Now leasing, with homes available now and future move-in dates. Lease terms 12 to 18 months.
 >

@@ -59,7 +59,7 @@ guesses:
 
 - **Address: 254–282 Plez Morgan Dr, Montgomery, TX 77356** — from the entrance monument sign
   and the site plan, replacing the single-unit address taken off a floor plan sheet.
-- **48 homes in 8 two-storey buildings**, units A–F in each (254, 258, 262, 266, 270, 274,
+- **48 homes in 8 three-storey buildings**, units A–F in each (254, 258, 262, 266, 270, 274,
   278, 282). The community map on `gallery.html` is that site plan, as supplied: `assets/site-plan.webp`, 1536×1024.
 - **Perimeter fencing** — iron fencing runs the boundary and is visible in the photograph.
   **The community is fenced, not gated.** The owner confirmed this on 2026-11-20. "Gated" is a
@@ -68,8 +68,11 @@ guesses:
 - **The brand mark** is the community seal — a heron standing in cattails over water inside a
   double ring — redrawn as inline SVG to the composition of the official logo, and used in the
   header, the footer and the favicon.
-- **The buildings** are two storeys, sage-green siding, dark gable roofs, stone wainscot and
-  exterior stairs; the hero and exterior illustrations now match.
+- **The buildings** are three storeys &mdash; **corrected 2026-12-08**, having been recorded as
+  two in twelve places across the site, the listing sheet, the ads file and this README. The
+  exterior photograph is the evidence: three rows of windows and three balcony levels. Sage-green
+  siding, dark gable roofs, stone wainscot and exterior stairs; the hero and exterior
+  illustrations now match.
 - **"Under new management"** — from the banner on the building, now in the hero.
 
 ### Community amenities

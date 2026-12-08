@@ -198,7 +198,7 @@ See the Floor Plans
 Spacious 1 & 2 bedroom homes in Montgomery ISD. Full-size washer and dryer in every home.
 715 and 975 sq ft plans from $1,100. Covered parking, fiber internet. Tour by appt.
 Minutes from H-E-B, Kroger and downtown Montgomery. Near Conroe and The Woodlands.
-A 48-home community in eight two-story buildings. Schedule a tour to see it yourself.
+A 48-home community in eight three-story buildings. Schedule a tour to see it yourself.
 ```
 
 **Final URL**
