@@ -874,7 +874,16 @@ second line** at the default heading sizes &mdash; at 1024 and 320 on the floor-
 480 on the home page `h2`. The fix is a notch smaller plus `text-wrap: balance`; balance is what
 guarantees no orphan, the smaller size is what keeps the line count sane while it does.
 
-It is deliberately **not** applied to `.section-head h1, h2` generally. That selector also carries
+The block itself is `.plans-head` at **50rem**, wider than the 46rem every other section head
+uses, so the intro paragraph gets two balanced lines instead of three; `.plans-head .plans-title`
+is pinned back to 46rem so only the paragraph gains the width. Both are max-widths, so below
+~900px the container is narrower than either and the paragraph wraps inside the page margins on
+its own. Left edges stay identical at every width &mdash; measured, not assumed.
+
+A `text-wrap: pretty` on the paragraph was tried and removed: the 50rem width alone produces the
+same two balanced lines, so it was not earning its place.
+
+The size change is deliberately **not** applied to `.section-head h1, h2` generally. That selector also carries
 "Frequently asked questions", "Take a look around Creekside Haven", "Floor plan questions" and
 the page titles on gallery, contact and apply, none of which asked to shrink. Verified after the
 change: every other section heading still measures 64px (h1) or 43.2px (h2).
