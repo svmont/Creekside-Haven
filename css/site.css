@@ -261,6 +261,21 @@ p + p { margin-top: .9rem; }
 .preview-price span { font-weight: 500; font-size: .55em; color: var(--muted); }
 .preview-size { color: var(--muted); margin-top: .1rem; }
 .preview-features { color: var(--muted); font-size: .94rem; margin-top: .55rem; text-wrap: pretty; }
+
+/* What the rent includes, under every price on every card. Forest at 600, not
+   --muted at .82rem: this is the argument for the price, not a footnote to it.
+   The electricity line is smaller but stays on --ink-soft rather than fading,
+   because it is the one line that stops the block reading as all-inclusive. */
+/* Symmetrical margins: the block is its own group, not a tail on the price
+   nor a preamble to the feature list it sits above. */
+.rent-includes { margin: .6rem 0; }
+.rent-includes p { margin: 0; }
+.rent-includes-main {
+  color: var(--forest); font-weight: 600; font-size: .98rem; line-height: 1.4;
+  text-wrap: pretty;
+}
+.rent-includes-main + .rent-includes-main { margin-top: .2rem; }
+.rent-includes-note { margin-top: .35rem; color: var(--ink-soft); font-size: .86rem; }
 .preview-go {
   /* auto, not a fixed margin: this is what holds the two links level. */
   display: inline-flex; align-items: center; gap: .4rem;

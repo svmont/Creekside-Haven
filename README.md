@@ -867,6 +867,30 @@ Everything that disappears should be a rule you meant to retire. Cross-check the
 against the markup before believing a rule is dead: `.section-head` is on 16 elements and
 `.section.sand` on 10.
 
+## What the rent includes, under every price
+
+`.rent-includes` sits directly beneath the price in all **six** places a price appears: both
+`.plan-preview` cards on the home page, and the `.plan-card` on the home page and the floor plans
+page, twice each. The component is shared so the six cannot drift apart.
+
+It is **`--forest` at 600 and 15.68px, measuring 15.17:1** &mdash; deliberately not the `--muted`
+.82rem that fine print takes on this site. The included utilities are the argument for the price,
+not a footnote to it. "Electricity billed separately." is smaller at 13.76px but stays on
+`--ink-soft` at 6.09:1 rather than fading, because it is the single line that stops the block
+reading as all-inclusive.
+
+**Never write "all-inclusive" or "all utilities included".** Electricity is the resident's, and a
+prospect who learns that on the call has been misled by the page. A check for both phrasings runs
+with the other sweeps.
+
+Margins are symmetrical, `.6rem` top and bottom: without the bottom one the block ran straight
+into the sq-ft line at 2px and into the feature list at 0px, reading as a tail on the price
+rather than its own group.
+
+**Known duplication.** On `.plan-card`, "Full-size washer & dryer included" sits two lines above
+the feature-list bullet "Dedicated laundry room with a full-size washer and dryer". The feature
+lists were explicitly kept, so both are present by instruction, not oversight.
+
 ## The pricing cards keep their actions level
 
 Each card is a `flex` column and `.preview-go` has `margin-top: auto`. The grid already stretches
