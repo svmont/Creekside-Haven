@@ -5,7 +5,7 @@ The site's job is leasing: get a visitor to a tour request or an application in 
 as possible, while presenting the property professionally.
 
 Positioning it leads with: **usable square footage** (715 and 975 SF, with a separate dining
-room and a real laundry room), a **Montgomery ISD** address, **value** for the money, and
+room), a **Montgomery ISD** address, **value** for the money, and
 **convenience** — the H-E-B and Kroger Marketplace, historic downtown Montgomery, and easy
 ingress/egress toward Conroe, The Woodlands and I-45.
 
@@ -916,9 +916,11 @@ wrapper is already in all six blocks for exactly that reason.
 Boxes align wherever the cards sit side by side (1360, 900, 768 measured). Below that the cards
 stack and cannot be seen together, so their offsets need not match.
 
-**Known duplication.** On `.plan-card`, "Full-size washer & dryer included" sits two lines above
-the feature-list bullet "Dedicated laundry room with a full-size washer and dryer". The feature
-lists were explicitly kept, so both are present by instruction, not oversight.
+**Known duplication.** On `.plan-card`, "Full-size washer & dryer included" appears both in the
+box and in the feature list &mdash; word for word in the one-bedroom, and as "Kitchen pantry plus
+a full-size washer & dryer included" in the two-bedroom. The feature lists were to be kept, and
+the laundry correction of 2026-12-17 left the bullet with nothing to say but the washer and
+dryer. Dropping the one-bedroom bullet would resolve it.
 
 **`.plan-price` carries `text-wrap: balance`.** Without it, at 390px "Starting at $1,250 per
 month" broke after "per" and left "month" alone on a line, directly above the highlight. Balanced
@@ -934,6 +936,27 @@ happens at 320px. Give `.preview-go` a fixed top margin again and the links drif
 as the two feature lines differ in height. Verified level at ten widths from 1600px to 320px.
 
 The corner is **6px**, matching the hero photograph, not `--radius`.
+
+## The laundry is a closet, not a room
+
+Corrected 2026-12-17 on the owner's correction: the washer and dryer are **full-size, in a
+hallway laundry closet behind bifold doors.** Say "Full-size washer & dryer included". Never
+"dedicated laundry room" or "separate laundry room".
+
+The old copy did worse than overstate it. `floor-plans.html` led a whole section with "A laundry
+room instead of a hallway closet", and both listing descriptions plus the washer-and-dryer FAQ
+said "not a stacked unit in a hallway closet" &mdash; the contrast was the selling point, and it
+was backwards. Those are gone. What survives is the part that is true and still worth saying:
+the machines are **full-size**, not an apartment-sized pair.
+
+Thirteen places changed, across `index.html` (JSON-LD feature, preview card, both plan-card
+bullet lists, the one-bedroom plan alt), `floor-plans.html` (the section, both bullet lists, the
+plan alt, the FAQ), `contact.html` (the floor-plans FAQ), `listing-info.md` (features, amenities
+and **both** paste-as-is descriptions) and this README's positioning line.
+
+**The floor-plan drawings still read LAUNDRY ROOM.** The alt text now says hallway laundry
+closet, which is what the renter will find, so the alt and the image disagree until the plans are
+redrawn. That is the remaining exposure, and it is in an image, not in text.
 
 ## The one-bedroom has one closet, not two
 

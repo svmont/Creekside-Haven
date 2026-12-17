@@ -32,15 +32,22 @@ stories, the answer is 3.
 | 2 Bedroom | 975 sq ft | from $1,250/mo | 2 bed, 2 bath |
 
 **1 bedroom features:** separate dining room off the kitchen; 16-foot-deep bedroom with its own
-closet; dedicated laundry room with a full-size washer and dryer; utility closet off the kitchen.
+closet; full-size washer and dryer included; utility closet off the kitchen.
 
 **The bedroom has one closet, not two.** Corrected 2026-12-07. The plan drawing shows a second
 closet, but it opens off the hallway, not the bedroom; do not let a listing form or a rewrite put
 them both in the bedroom again.
 
 **2 bedroom features:** split layout, primary suite on its own side; primary bedroom with private
-bath and its own closet; kitchen pantry; laundry room with a full-size washer and dryer; kitchen
+bath and its own closet; kitchen pantry; full-size washer and dryer included; kitchen
 and dining open to the living room.
+
+**The laundry is a hallway closet, not a room.** Corrected 2026-12-17 on the owner's
+correction. The washer and dryer are full-size, behind bifold doors in a hallway closet. Do not
+write "dedicated laundry room", "separate laundry room", or any line contrasting it with a
+hallway closet &mdash; that contrast was the old copy's selling point and it was backwards.
+**The floor-plan drawings still label the space LAUNDRY ROOM**; until they are redrawn, a
+prospect comparing the plan with the apartment will see the discrepancy.
 
 ## Fees
 
@@ -56,7 +63,7 @@ and dining open to the living room.
 
 - Covered parking (monthly charge)
 - Perimeter fencing (the community is fenced, NOT gated — never tick "gated")
-- Full-size washer and dryer in every home, in a dedicated laundry room
+- Full-size washer and dryer in every home, in a hallway laundry closet with bifold doors
 - Fiber internet, water, trash and pest control included in rent; electricity is the
   resident's only utility
 
@@ -80,8 +87,8 @@ included; leave electricity to the resident.
 > Creekside Haven offers spacious one- and two-bedroom apartment homes in Montgomery, Texas,
 > zoned to Montgomery ISD. One-bedrooms are 715 square feet with a separate dining room;
 > two-bedrooms are 975 square feet with a split-bedroom layout and a private primary suite.
-> Every home includes a dedicated laundry room with a full-size washer and dryer — not a stacked
-> unit in a hallway closet. The community has 48 homes across eight three-story buildings, with
+> Every home includes a full-size washer and dryer. The community has 48 homes across eight
+> three-story buildings, with
 > covered parking and perimeter fencing. Fiber internet, water, trash and pest control are
 > included in the rent. Minutes from H-E-B, Kroger Marketplace and historic
 > downtown Montgomery, with easy access to Conroe and The Woodlands.
@@ -108,13 +115,12 @@ home.
 > Montgomery ISD.
 >
 > 1 bedroom, 1 bath &mdash; 715 sq ft, from $1,100/mo. Separate dining room off the kitchen, a
-> 16-foot-deep bedroom with its own closet, and its own laundry room.
+> 16-foot-deep bedroom with its own closet, and a full-size washer and dryer.
 >
 > 2 bedroom, 2 bath &mdash; 975 sq ft, from $1,250/mo. Split layout with the primary suite on its
 > own side, private bath, kitchen pantry, kitchen and dining open to the living room.
 >
-> Every home has a dedicated laundry room with a full-size washer and dryer &mdash; not a stacked
-> unit in a hallway closet. Covered parking is available. The community is 48 homes across eight
+> Every home has a full-size washer and dryer included. Covered parking is available. The community is 48 homes across eight
 > three-story buildings with perimeter fencing.
 >
 > Now leasing, with homes available now and future move-in dates. Lease terms 12 to 18 months.
