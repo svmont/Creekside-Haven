@@ -887,9 +887,29 @@ Margins are symmetrical, `.6rem` top and bottom: without the bottom one the bloc
 into the sq-ft line at 2px and into the feature list at 0px, reading as a tail on the price
 rather than its own group.
 
+### The highlight is the floor-plan cards' only
+
+On `.plan-card`, the two benefit lines sit in `.rent-includes-box`: `#f0f8da` with a 3px
+`--lime` left edge, 4px corners, 12px padding, `#012c22` at 600 &mdash; **13.83:1**. The pale
+tint and the lime edge are both *surfaces*; no lime type ever lands on light, so this stays
+inside the palette rule. The electricity line is deliberately **outside** the box: it qualifies
+the block, it is not one of the things included.
+
+The `.plan-preview` cards on the home page keep the plain lines, by instruction. If the two
+treatments should match, style `.rent-includes-box` without the `.plan-card` prefix &mdash; the
+wrapper is already in all six blocks for exactly that reason.
+
+Boxes align wherever the cards sit side by side (1360, 900, 768 measured). Below that the cards
+stack and cannot be seen together, so their offsets need not match.
+
 **Known duplication.** On `.plan-card`, "Full-size washer & dryer included" sits two lines above
 the feature-list bullet "Dedicated laundry room with a full-size washer and dryer". The feature
 lists were explicitly kept, so both are present by instruction, not oversight.
+
+**`.plan-price` carries `text-wrap: balance`.** Without it, at 390px "Starting at $1,250 per
+month" broke after "per" and left "month" alone on a line, directly above the highlight. Balanced
+it breaks after "Starting at" and keeps the figure whole. "$1,250" is wider than "$1,100", which
+is why only the two-bedroom card ever showed it.
 
 ## The pricing cards keep their actions level
 
