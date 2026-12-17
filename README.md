@@ -867,6 +867,20 @@ Everything that disappears should be a rule you meant to retire. Cross-check the
 against the markup before believing a rule is dead: `.section-head` is on 16 elements and
 `.section.sand` on 10.
 
+## The floor-plan heading is its own size
+
+`.plans-title` exists because "Find the space that fits your life." stranded **"life." alone on a
+second line** at the default heading sizes &mdash; at 1024 and 320 on the floor-plans `h1`, and at
+480 on the home page `h2`. The fix is a notch smaller plus `text-wrap: balance`; balance is what
+guarantees no orphan, the smaller size is what keeps the line count sane while it does.
+
+It is deliberately **not** applied to `.section-head h1, h2` generally. That selector also carries
+"Frequently asked questions", "Take a look around Creekside Haven", "Floor plan questions" and
+the page titles on gallery, contact and apply, none of which asked to shrink. Verified after the
+change: every other section heading still measures 64px (h1) or 43.2px (h2).
+
+Checked at thirteen widths from 1600 to 320 on both pages: no single-word line anywhere.
+
 ## What the rent includes, under every price
 
 `.rent-includes` sits directly beneath the price in all **six** places a price appears: both
