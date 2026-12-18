@@ -910,17 +910,23 @@ Margins are symmetrical, `.6rem` top and bottom: without the bottom one the bloc
 into the sq-ft line at 2px and into the feature list at 0px, reading as a tail on the price
 rather than its own group.
 
-### The highlight is the floor-plan cards' only
+### The highlight, on every card that shows a price
 
-On `.plan-card`, the two benefit lines sit in `.rent-includes-box`: `#f0f8da` with a 3px
-`--lime` left edge, 4px corners, 12px padding, `#012c22` at 600 &mdash; **13.83:1**. The pale
-tint and the lime edge are both *surfaces*; no lime type ever lands on light, so this stays
-inside the palette rule. The electricity line is deliberately **outside** the box: it qualifies
-the block, it is not one of the things included.
+The two benefit lines sit in `.rent-includes-box`: `#f0f8da` with a 3px `--lime` left edge, 4px
+corners, 12px padding, `#012c22` at 600 and 15.68px &mdash; **13.83:1**. The pale tint and the
+lime edge are both *surfaces*; no lime type ever lands on light, so this stays inside the palette
+rule. The electricity line is deliberately **outside** the box: it qualifies the block, it is not
+one of the things included.
 
-The `.plan-preview` cards on the home page keep the plain lines, by instruction. If the two
-treatments should match, style `.rent-includes-box` without the `.plan-card` prefix &mdash; the
-wrapper is already in all six blocks for exactly that reason.
+It was scoped to `.plan-card` for a day and un-scoped on 2026-12-18 so the preview cards match.
+The price stays the loudest thing on the card either way: 32px at 700 against the box's 15.68px
+at 600.
+
+**`.rent-includes .rent-includes-note` needs both classes.** `.rent-includes p` is `(0,1,1)` and
+zeroes every margin in the block, so a bare `.rent-includes-note` at `(0,1,0)` loses to it and
+the electricity line sits flush against the box. Un-scoping from `.plan-card` dropped that
+selector from `(0,2,0)` to `(0,1,0)` and did exactly that, on both card types at once, until the
+second class went back on.
 
 Boxes align wherever the cards sit side by side (1360, 900, 768 measured). Below that the cards
 stack and cannot be seen together, so their offsets need not match.

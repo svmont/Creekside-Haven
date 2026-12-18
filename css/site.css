@@ -276,20 +276,21 @@ p + p { margin-top: .9rem; }
 }
 .rent-includes-main + .rent-includes-main { margin-top: .2rem; }
 
-/* The highlight is the floor-plan cards' treatment only; the preview cards up
-   the page keep the plain lines. Pale lime tint with a lime edge, so the
-   signage colour appears as a surface and never as text on light: #012c22 on
-   #f0f8da is 13.83:1. The two lines are one block, so the padding wraps the
-   pair, not each line. */
-.plan-card .rent-includes-box {
+/* Every card that shows a price, preview and floor-plan alike. Pale lime tint
+   with a lime edge, so the signage colour appears as a surface and never as
+   text on light: #012c22 on #f0f8da is 13.83:1. The two lines are one block,
+   so the padding wraps the pair, not each line. */
+.rent-includes-box {
   background: #f0f8da; color: #012c22;
   border-left: 3px solid var(--lime); border-radius: 4px;
   padding: 12px;
 }
-.plan-card .rent-includes-box .rent-includes-main { color: inherit; }
+.rent-includes-box .rent-includes-main { color: inherit; }
 /* Directly below the highlight, and outside it: it is the qualifier on the
-   block, not one of the things included. */
-.plan-card .rent-includes-note { margin-top: .4rem; }
+   block, not one of the things included. Two classes, not one: `.rent-includes p`
+   is (0,1,1) and zeroes every margin in the block, so a bare .rent-includes-note
+   at (0,1,0) loses to it and the line sits flush against the box. */
+.rent-includes .rent-includes-note { margin-top: .4rem; }
 .rent-includes-note { margin-top: .35rem; color: var(--ink-soft); font-size: .86rem; }
 .preview-go {
   /* auto, not a fixed margin: this is what holds the two links level. */
