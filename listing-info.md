@@ -29,7 +29,7 @@ stories, the answer is 3.
 | Plan | Size | Rent | Beds / baths |
 | --- | --- | --- | --- |
 | 1 Bedroom | 715 sq ft | from $900/mo | 1 bed, 1 bath |
-| 2 Bedroom | 975 sq ft | from $1,250/mo | 2 bed, 2 bath |
+| 2 Bedroom | 975 sq ft | from $1,200/mo | 2 bed, 2 bath |
 
 **1 bedroom features:** separate dining room off the kitchen; 16-foot-deep bedroom with its own
 closet; full-size washer and dryer included; utility closet off the kitchen.
@@ -117,7 +117,7 @@ home.
 > 1 bedroom, 1 bath &mdash; 715 sq ft, from $900/mo. Separate dining room off the kitchen, a
 > 16-foot-deep bedroom with its own closet, and a full-size washer and dryer.
 >
-> 2 bedroom, 2 bath &mdash; 975 sq ft, from $1,250/mo. Split layout with the primary suite on its
+> 2 bedroom, 2 bath &mdash; 975 sq ft, from $1,200/mo. Split layout with the primary suite on its
 > own side, private bath, kitchen pantry, kitchen and dining open to the living room.
 >
 > Every home has a full-size washer and dryer included. Covered parking is available. The community is 48 homes across eight

@@ -46,7 +46,7 @@ Each value appears in several files, so search-and-replace across the repository
 | Phone | `(970) 620-2093` — supplied by the property | see "The phone number" below |
 | Email | `Thpmservice@gmail.com` — the leasing address shown on the site | footer on all six pages, `contact.html`, `apply.html`, the JSON-LD `email` |
 | Domain | `https://creeksidehavenapts.com` — the real one, supplied by the property | `<link rel="canonical">`, `og:url`, `og:image`, `robots.txt`, `sitemap.xml`, the JSON-LD `url` |
-| Rents | **1BR lowered to $1,100 on 2026-12-07 and to $900 on 2026-12-22** &mdash; $900 (1BR) / $1,250 (2BR) starting, supplied by the property | `floor-plans.html`, `index.html` plan cards |
+| Rents | **1BR $1,100 on 2026-12-07 then $900 on 2026-12-22; 2BR $1,250 to $1,200 on 2026-12-22** &mdash; $900 (1BR) / $1,200 (2BR) starting, supplied by the property | `floor-plans.html`, `index.html` plan cards |
 | Drive times | **ACCEPTED 2026-10-27** &mdash; seven figures, 5 min H-E-B through 25 min The Woodlands. Never driven or checked against a routing service, but reviewed by the property and judged close enough. Every place they appear is hedged &mdash; "approximate", "about", "vary with traffic" &mdash; so they are presented as estimates, which is what they are. | `index.html`, `neighborhood.html` |
 | Fees & deposits | **RESOLVED** &mdash; $750 deposit and $45 application fee, both from the property. **There is no administrative fee.** The $150 line was invented in the first commit and is gone for good: do not restore it, and do not add one if a future template or listing site suggests the field should be filled. | `apply.html` |
 | Income criteria | **RESOLVED 2026-11-18** &mdash; three times the rent is correct and stays. The property has no stated guarantor policy, so both the guarantor card and the guarantor mention in the credit FAQ were removed; the site is silent on it, as the property is. | `apply.html` |
@@ -937,7 +937,7 @@ a full-size washer & dryer included" in the two-bedroom. The feature lists were 
 the laundry correction of 2026-12-17 left the bullet with nothing to say but the washer and
 dryer. Dropping the one-bedroom bullet would resolve it.
 
-**`.plan-price` carries `text-wrap: balance`.** Without it, at 390px "Starting at $1,250 per
+**`.plan-price` carries `text-wrap: balance`.** Without it, at 390px "Starting at $1,200 per
 month" broke after "per" and left "month" alone on a line, directly above the highlight. Balanced
 it breaks after "Starting at" and keeps the figure whole. Only the two-bedroom card has ever
 shown it, its figure being the wider one &mdash; more so since the one-bedroom went to $900.
