@@ -28,7 +28,7 @@ stories, the answer is 3.
 
 | Plan | Size | Rent | Beds / baths |
 | --- | --- | --- | --- |
-| 1 Bedroom | 715 sq ft | from $900/mo | 1 bed, 1 bath |
+| 1 Bedroom | 715 sq ft | from $950/mo | 1 bed, 1 bath |
 | 2 Bedroom | 975 sq ft | from $1,200/mo | 2 bed, 2 bath |
 
 **1 bedroom features:** separate dining room off the kitchen; 16-foot-deep bedroom with its own
@@ -106,7 +106,7 @@ home.
 
 **Title:** 1 & 2 Bedroom Apartments in Montgomery &mdash; Internet, Water & Trash Included
 
-**Price field:** 900 (Marketplace wants a single number; it is the one-bedroom starting rent)
+**Price field:** 950 (Marketplace wants a single number; it is the one-bedroom starting rent)
 
 > Fiber internet, water, trash and pest control are included in the rent &mdash; electricity is
 > your only utility bill.
@@ -114,7 +114,7 @@ home.
 > Creekside Haven Apartments, 254&ndash;282 Plez Morgan Dr, Montgomery, TX 77356. Zoned to
 > Montgomery ISD.
 >
-> 1 bedroom, 1 bath &mdash; 715 sq ft, from $900/mo. Separate dining room off the kitchen, a
+> 1 bedroom, 1 bath &mdash; 715 sq ft, from $950/mo. Separate dining room off the kitchen, a
 > 16-foot-deep bedroom with its own closet, and a full-size washer and dryer.
 >
 > 2 bedroom, 2 bath &mdash; 975 sq ft, from $1,200/mo. Split layout with the primary suite on its
@@ -142,7 +142,8 @@ is unknown. These are the three things to check against it, not three things kno
 
 | Check | Should read | Why |
 | --- | --- | --- |
-| One-bedroom price | $900 | Lowered from $1,150 to $1,100 on 2026-12-07 and to $900 on 2026-12-22; a listing above the site price loses the lead at the tour |
+| One-bedroom price | $950 | $1,150 until 2026-12-07, then $1,100, then $900 and $950 on 2026-12-22. It moved three times in one day, so check the site before trusting any listing |
+| Two-bedroom price | $1,200 | Lowered from $1,250 on 2026-12-22, the same day the one-bedroom moved |
 | The concession | "up to 4 weeks free rent &mdash; varies by apartment and lease term" | An unqualified "4 Weeks FREE" promises every home and every term, which the property cannot honour |
 | Deposit alternatives | the flexible-deposit paragraph | It is not part of the temporary rent special and stays after the special ends |
 
